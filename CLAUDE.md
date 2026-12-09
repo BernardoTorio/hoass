@@ -26,3 +26,8 @@ Material de clase del bloque de Home Assistant: Tema 1 (Home Assistant y MQTT) y
 - `index.html` es la portada (Tema 1, Tema 2, Hojas y Tests, con `#tema1`, `#tema2`, `#hojas` y `#tests`). Solo se ve como web si se activa GitHub Pages en el repositorio.
 - `test_ha.html` (raíz): test del Tema 1, 100 preguntas, con el motor de `test_bloque2.html` de la web de Domótica; vuelve a `index.html#tests`. Las preguntas están en `fuentes/test/preguntas.py` y el montaje en `fuentes/test/build.py` (necesita una copia de `test_bloque2.html`). Reglas: 25 buenas de cada letra, sin tres iguales seguidas, y la buena no es casi siempre la más larga.
 - El mismo test está también en la web provisional (`BernardoTorio/provisional`, `test_ha.html`).
+
+## Temas de los alumnos (Práctica 2)
+- 13 temas, uno por alumno, en `alumnos/NN-…/index.html`; plantilla en `alumnos/00-plantilla/`. La lista sale de `TEMAS` en `fuentes/gen/gen_p2.py` (cambiarla allí y en la portada).
+- Los alumnos son colaboradores del repositorio; trabajan en su rama `tema-NN` y entregan con petición de cambios que revisa el profesor. Sus normas para la IA están en `AGENTS.md` (opencode lo lee antes que este fichero).
+- `gen_p2.py` usa rutas relativas: `python3 fuentes/gen/gen_p2.py carpeta_salida`.

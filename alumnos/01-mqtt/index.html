@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<title>Tema 01 · Mensajes MQTT · Home Assistant 2MT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f1;--card:#fff;--ink:#1d2320;--muted:#5d6862;--line:#d9e0d4;--green:#4e8a1e;--green-soft:#e6f2da;--btn:#eef2ea;--blue:#1f5fbf;
+--k-idea:#4e8a1e;--k-ojo:#c0392b;--k-ej:#1f5fbf;--k-taller:#6f42c1;--k-pista:#1f8fbf;--k-pq:#b8860b}
+:root[data-theme="dark"]{--bg:#141816;--card:#1e2420;--ink:#e7ece8;--muted:#a3ada6;--line:#34403a;--green:#8bc34a;--green-soft:#24331b;--btn:#262e29;--blue:#7aa7f0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141816;--card:#1e2420;--ink:#e7ece8;--muted:#a3ada6;--line:#34403a;--green:#8bc34a;--green-soft:#24331b;--btn:#262e29;--blue:#7aa7f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:17px;line-height:1.45}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--card);border-bottom:3px solid var(--green);position:sticky;top:0;z-index:5}
+.back{border:1px solid var(--line);background:var(--btn);color:var(--ink);padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:700;white-space:nowrap}
+.crumbs{font-size:14px;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumbs b{color:var(--ink)}
+.theme{border:1px solid var(--line);background:var(--btn);color:var(--ink);width:38px;height:34px;border-radius:8px;cursor:pointer;display:grid;place-items:center}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:clamp(1.4rem,3vw,1.9rem);margin:6px 0 4px;line-height:1.15}h1 span{color:var(--green)}
+.sub{color:var(--muted);margin:0 0 14px}
+h2{font-size:1.15rem;margin:26px 0 10px;padding:6px 12px;background:var(--green-soft);border-left:6px solid var(--green);border-radius:4px}
+#dibujo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:block;width:100%;height:auto;max-height:70vh}
+.ayuda{color:var(--muted);font-size:.92rem;margin:6px 2px 0}
+.box{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--k);border-radius:8px;padding:10px 14px;margin:10px 0}
+.box b.t{color:var(--k);display:block;font-size:.85rem;letter-spacing:.04em}
+.idea{--k:var(--k-idea)}.ojo{--k:var(--k-ojo)}.ej{--k:var(--k-ej)}.taller{--k:var(--k-taller)}.pista{--k:var(--k-pista)}.pq{--k:var(--k-pq)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q p{margin:0 0 6px;font-weight:700}
+.q label{display:block;padding:5px 8px;border-radius:6px;cursor:pointer}
+.q label:hover{background:var(--btn)}
+.q.ok label.buena{background:#d7f0c4;color:#1d2320}.q.mal label.elegida{background:#f6d0cb;color:#1d2320}
+.res{font-weight:700;margin-top:12px}
+button.go{background:var(--green);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.foot{color:var(--muted);font-size:.85rem;margin-top:26px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../../index.html#alumnos">← Índice</a>
+  <nav class="crumbs"><b>Tema 01 · Mensajes MQTT</b> · Home Assistant · 2MT</nav>
+  <button class="theme" id="theme" title="Modo claro / oscuro" aria-label="Cambiar modo claro u oscuro"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</header>
+<main>
+<h1>Tema 01 · <span>Mensajes MQTT</span></h1>
+<p class="sub">En construcción. Lo que se verá: Mensajes que viajan del sensor al broker y del broker a los que están suscritos.</p>
+<div class="box ojo"><b class="t">EN CONSTRUCCIÓN</b>Esta página la está haciendo el alumno del tema 01 con IA. Sustituye este fichero partiendo de <code>alumnos/00-plantilla/index.html</code>.</div>
+</main>
+<script>
+(function(){var r=document.documentElement;document.getElementById('theme').onclick=function(){var d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme);}catch(e){}};})();
+document.addEventListener('keydown',function(e){if(e.key==='Escape')location.href='../../index.html#alumnos';});
+</script>
+</body>
+</html>
