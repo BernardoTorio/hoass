@@ -38,8 +38,8 @@ def pregunta(doc, n, texto, renglones=2):
 
 doc = E.nuevo_documento(
     "Práctica 1 de Home Assistant",
-    "Tu dashboard: luz, persiana y tiempo",
-    titulo_corto="Práctica 1 · Luz, persiana y tiempo",
+    "Tu dashboard: luz, persiana, tiempo y LOGO",
+    titulo_corto="Práctica 1 · Luz, persiana, tiempo y LOGO",
 )
 
 E.parrafo(doc, "**Grupo:** ______     **Nombre:** ______________________________________________", alineacion="izquierda", despues=4)
@@ -49,13 +49,15 @@ E.h1(doc, "1. Qué vas a hacer")
 E.parrafo(doc, "Vas a crear en tu Home Assistant un **dashboard nuevo** con **tres cosas**: una **luz**, una "
                "**persiana** y **el tiempo con la hora**. Cada una con una tarjeta que **no viene de serie**: "
                "se instala desde el **Marketplace** de Home Assistant (la tienda de añadidos de la comunidad, lo que "
-               "antes se llamaba HACS). **Cada uno del grupo hace su propio dashboard**, a la vez, y todos hacéis lo mismo.")
+               "antes se llamaba HACS). Además, conectaréis Home Assistant con el **PLC LOGO!** del aula. "
+               "**Cada uno del grupo hace su propio dashboard**, a la vez, y todos hacéis lo mismo.")
 E.parrafo(doc, "**Qué vas a aprender:**", despues=0, juntos=True)
 E.lista(doc, [
     "Crear un dashboard nuevo sin estropear el que ya viene hecho.",
     "Instalar una tarjeta del Marketplace y usarla.",
     "Añadir tarjetas, cambiar sus opciones y saber qué entidad usa cada una.",
     "Repartiros las instalaciones en un Home Assistant compartido.",
+    "Conectar Home Assistant con un PLC de verdad y mandarle órdenes.",
 ])
 
 # ------------------------------------------------------------------ 2
@@ -88,7 +90,8 @@ E.tabla(doc, ["", "Instala", "Para", "Nombre"], [
     ["**A**", "**Slider Button Card**", "la luz", ""],
     ["**B**", "**Enhanced Shutter Card**", "la persiana", ""],
     ["**C**", "**Clock Weather Card**", "el tiempo y la hora", ""],
-], anchos_cm=[0.9, 5.2, 4.4, 6.5], tam=9)
+    ["**Uno**", "**Siemens S7 PLC** (integración)", "el LOGO (paso 8)", ""],
+], anchos_cm=[1.2, 5.4, 4.0, 6.4], tam=9)
 E.nota(doc, "Escribid vuestro nombre en la última columna. Todos usáis la misma luz, `light.tira_rgb`, y la misma "
             "persiana, `cover.p_cocina`.")
 
@@ -135,19 +138,45 @@ E.parrafo(doc, "Añade una tarjeta **Clock Weather Card** con tu entidad `weathe
 E.cajon(doc, "EN EL TALLER", "**Si te sobra tiempo:** consigue que la hora salga **con segundos** (busca el "
         "formato de la hora en las opciones), o añade la tarjeta de serie *Tiempo* y compara las dos.")
 
-E.h2(doc, "Paso 8 · Ordena, guarda y comprueba")
+E.h2(doc, "Paso 8 · El LOGO del aula")
+E.parrafo(doc, "La integración **Siemens S7 PLC** habla directamente con el LOGO por la red. Los apartados 1 a 3 "
+               "los hace **solo uno** del grupo (el de la última fila de la tabla); el 4, todos.")
+E.tabla(doc, ["Dato (te lo da el profesor)", "Valor"], [
+    ["Dirección IP del LOGO de tu puesto", ""],
+    ["Bit de mando en la memoria V del LOGO", "V____ . ____   →   en HA: `DB1,X____.____`"],
+    ["Salida del LOGO que se enciende", "Q____"],
+], anchos_cm=[7.5, 9.5], tam=9.5)
 E.lista(doc, [
-    "Pon las tres tarjetas ordenadas, con un título que se entienda, y quita lo que sobre.",
-    "Guarda y sal del modo de edición. Prueba otra vez la luz y la persiana.",
+    "**Instala** *Siemens S7 PLC* desde el Marketplace. Es una integración, no una tarjeta: hay que "
+    "**reiniciar Home Assistant** (*Ajustes → Sistema*, arriba a la derecha). **Avisa antes** a tus compañeros "
+    "para que guarden su dashboard.",
+    "**Conecta el LOGO:** *Ajustes → Dispositivos y servicios → Añadir integración → S7 PLC*. Tipo de conexión "
+    "**Rack/Slot**, la IP del LOGO, puerto `102`, **rack `0`** y **slot `2`**. La integración comprueba la conexión antes de guardar.",
+    "**Crea la entidad:** abre **S7 PLC** en la barra lateral y añade un **interruptor** (*switch*) con la "
+    "dirección `DB1,X…` de la tabla y un nombre que se entienda, por ejemplo «LOGO salida Q1».",
+    "**Todos:** añadid a vuestro dashboard una tarjeta (vale una de serie) con ese interruptor. Pulsadlo y "
+    "comprobad en el LOGO que la salida se enciende y se apaga.",
+], numerada=True)
+E.cajon(doc, "¿POR QUÉ?", "Home Assistant **no escribe en la salida Q** del LOGO: el programa la volvería a poner como "
+                          "estaba en el siguiente ciclo. Escribe en un bit de la **memoria V**, y el programa del LOGO lo lee "
+                          "con un bloque de **entrada de red (NI)** y enciende la salida. El LOGO sigue mandando.")
+E.cajon(doc, "¡OJO!", ["El LOGO mueve cosas **reales**:",
+                       "- Antes de pulsar, mira qué hay conectado a la salida.",
+                       "- Si el PLC sale como *Desconectado* nada más añadirlo, es normal hasta que crees la primera entidad."])
+
+E.h2(doc, "Paso 9 · Ordena, guarda y comprueba")
+E.lista(doc, [
+    "Pon las cuatro tarjetas ordenadas, con un título que se entienda, y quita lo que sobre.",
+    "Guarda y sal del modo de edición. Prueba otra vez la luz, la persiana y el LOGO.",
     "Haz la captura (Windows + Mayús + S) **antes de irte**.",
 ], numerada=True)
 
 # ------------------------------------------------------------------ 4
 E.h1(doc, "4. Preguntas")
 E.parrafo(doc, "Contesta con tus palabras, en frases cortas.", despues=2)
-pregunta(doc, 1, "¿Qué `entity_id` usan tus tres tarjetas? ¿De qué integración sale la del tiempo?", 3)
-pregunta(doc, 2, "No has escrito las coordenadas del instituto en ningún sitio. ¿De dónde saca HA "
-                 "la ubicación para el tiempo?", 2)
+pregunta(doc, 1, "¿Qué `entity_id` usan tus cuatro tarjetas? ¿De qué integración sale la del tiempo? ¿Y la del LOGO?", 3)
+pregunta(doc, 2, "¿Por qué Home Assistant escribe en un bit de la memoria V del LOGO y no directamente en la "
+                 "salida Q? ¿Qué bloque del programa del LOGO lo lee?", 3)
 pregunta(doc, 3, "Solo uno del grupo ha instalado cada tarjeta, pero la habéis usado todos. ¿Por qué? "
                  "¿Y por qué no hacía falta crear la luz ni la persiana otra vez?", 3)
 pregunta(doc, 4, "Explica la diferencia entre **dashboard**, **vista** y **tarjeta**. Pon como ejemplo "
@@ -159,7 +188,7 @@ pregunta(doc, 5, "¿Qué diferencia hay entre una tarjeta **de serie** y una del
 E.h1(doc, "5. Qué tienes que entregar")
 E.lista(doc, [
     "**Una captura** de tu dashboard terminado (fuera del modo de edición) en la que se vean: "
-    "su nombre (grupo e iniciales), la luz, la persiana, la hora, el tiempo de ahora y la previsión.",
+    "su nombre (grupo e iniciales), la luz, la persiana, la hora, el tiempo de ahora, la previsión y el interruptor del LOGO.",
     "**Las respuestas** a las cinco preguntas.",
     "Se entrega como te indique el profesor.",
 ])
@@ -173,9 +202,10 @@ E.tabla(doc, ["Criterio", "Bien", "A medias", "No", "Puntos"], [
     ["Luz", "Slider Button Card: brillo y encendido", "Funciona a medias", "No hay luz", "1,5"],
     ["Persiana", "Enhanced Shutter Card: sube, baja y para", "Funciona a medias", "No hay persiana", "1,5"],
     ["Tiempo y hora", "Clock Weather Card: hora, tiempo de ahora y previsión", "Falta alguna de las tres", "No hay tiempo", "1,5"],
+    ["LOGO", "El interruptor enciende y apaga la salida del LOGO", "Sale en el dashboard pero no actúa", "No hay LOGO", "1,5"],
     ["Acabado", "Ordenado, con títulos, sin tarjetas sobrantes; captura clara",
-     "Algo desordenado o la captura no se lee bien", "Sin captura", "1,5"],
-    ["Respuestas", "Las cinco bien explicadas", "Alguna mal o incompleta", "Sin contestar", "2"],
+     "Algo desordenado o la captura no se lee bien", "Sin captura", "1"],
+    ["Respuestas", "Las cinco bien explicadas", "Alguna mal o incompleta", "Sin contestar", "1,5"],
 ], anchos_cm=[3.0, 4.6, 3.9, 3.6, 1.9], negrita_col0=True, centrar_cols=(4,), tam=8.5)
 E.nota(doc, "Bien = todos los puntos del criterio · A medias = la mitad · No = 0. Total: 10 puntos. "
             "Lo que no se ve en la captura lo comprueba el profesor en tu pantalla.")
