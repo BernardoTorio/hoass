@@ -139,30 +139,29 @@ E.cajon(doc, "EN EL TALLER", "**Si te sobra tiempo:** consigue que la hora salga
         "formato de la hora en las opciones), o añade la tarjeta de serie *Tiempo* y compara las dos.")
 
 E.h2(doc, "Paso 8 · El LOGO del aula")
-E.parrafo(doc, "La integración **Siemens S7 PLC** habla directamente con el LOGO por la red. Los apartados 1 a 3 "
-               "los hace **solo uno** del grupo (el de la última fila de la tabla); el 4, todos.")
+E.parrafo(doc, "La integración **Siemens S7 PLC** habla directamente con el LOGO por la red. La **instala solo uno** "
+               "del grupo (el de la última fila de la tabla), pero **cada uno conecta su propio LOGO**: admite varios a la vez.")
 E.tabla(doc, ["Dato (te lo da el profesor)", "Valor"], [
-    ["Dirección IP del LOGO de tu puesto", ""],
+    ["Dirección IP de **tu** LOGO", ""],
     ["Bit de mando en la memoria V del LOGO", "V____ . ____   →   en HA: `DB1,X____.____`"],
     ["Salida del LOGO que se enciende", "Q____"],
 ], anchos_cm=[7.5, 9.5], tam=9.5)
 E.lista(doc, [
-    "**Instala** *Siemens S7 PLC* desde el Marketplace. Es una integración, no una tarjeta: hay que "
+    "**Solo uno: instala** *Siemens S7 PLC* desde el Marketplace. Es una integración, no una tarjeta: hay que "
     "**reiniciar Home Assistant** (*Ajustes → Sistema*, arriba a la derecha). **Avisa antes** a tus compañeros "
     "para que guarden su dashboard.",
-    "**Conecta el LOGO:** *Ajustes → Dispositivos y servicios → Añadir integración → S7 PLC*. Tipo de conexión "
-    "**Rack/Slot**, la IP del LOGO, puerto `102`, **rack `0`** y **slot `2`**. La integración comprueba la conexión antes de guardar.",
-    "**Crea la entidad:** abre **S7 PLC** en la barra lateral y añade un **interruptor** (*switch*) con la "
-    "dirección `DB1,X…` de la tabla y un nombre que se entienda, por ejemplo «LOGO salida Q1».",
-    "**Todos:** añadid a vuestro dashboard una tarjeta (vale una de serie) con ese interruptor. Pulsadlo y "
-    "comprobad en el LOGO que la salida se enciende y se apaga.",
+    "**Cada uno, su LOGO:** *Ajustes → Dispositivos y servicios → Añadir integración → S7 PLC*. Tipo de conexión "
+    "**Rack/Slot**, la IP de **tu** LOGO, puerto `102`, **rack `0`** y **slot `2`**. Nombre: «LOGO» y tus iniciales.",
+    "**Crea la entidad:** abre **S7 PLC** en la barra lateral, elige **tu** LOGO arriba y añade un **interruptor** "
+    "(*switch*) con la dirección `DB1,X…` de la tabla, por ejemplo «LOGO ALM salida Q1».",
+    "Añade a tu dashboard una tarjeta (vale una de serie) con **tu** interruptor. Púlsalo y "
+    "comprueba en tu LOGO que la salida se enciende y se apaga.",
 ], numerada=True)
 E.cajon(doc, "¿POR QUÉ?", "Home Assistant **no escribe en la salida Q** del LOGO: el programa la volvería a poner como "
                           "estaba en el siguiente ciclo. Escribe en un bit de la **memoria V**, y el programa del LOGO lo lee "
                           "con un bloque de **entrada de red (NI)** y enciende la salida. El LOGO sigue mandando.")
-E.cajon(doc, "¡OJO!", ["El LOGO mueve cosas **reales**:",
-                       "- Antes de pulsar, mira qué hay conectado a la salida.",
-                       "- Si el PLC sale como *Desconectado* nada más añadirlo, es normal hasta que crees la primera entidad."])
+E.cajon(doc, "¡OJO!", "El LOGO mueve cosas **reales**: antes de pulsar, mira qué hay conectado a la salida. "
+                      "Que salga *Desconectado* antes de crear la primera entidad es normal.")
 
 E.h2(doc, "Paso 9 · Ordena, guarda y comprueba")
 E.lista(doc, [
@@ -202,7 +201,7 @@ E.tabla(doc, ["Criterio", "Bien", "A medias", "No", "Puntos"], [
     ["Luz", "Slider Button Card: brillo y encendido", "Funciona a medias", "No hay luz", "1,5"],
     ["Persiana", "Enhanced Shutter Card: sube, baja y para", "Funciona a medias", "No hay persiana", "1,5"],
     ["Tiempo y hora", "Clock Weather Card: hora, tiempo de ahora y previsión", "Falta alguna de las tres", "No hay tiempo", "1,5"],
-    ["LOGO", "El interruptor enciende y apaga la salida del LOGO", "Sale en el dashboard pero no actúa", "No hay LOGO", "1,5"],
+    ["LOGO", "Tu LOGO conectado; tu interruptor enciende y apaga su salida", "Sale en el dashboard pero no actúa", "No hay LOGO", "1,5"],
     ["Acabado", "Ordenado, con títulos, sin tarjetas sobrantes; captura clara",
      "Algo desordenado o la captura no se lee bien", "Sin captura", "1"],
     ["Respuestas", "Las cinco bien explicadas", "Alguna mal o incompleta", "Sin contestar", "1,5"],
