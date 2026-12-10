@@ -55,7 +55,7 @@ E.lista(doc, [
     "Crear un dashboard nuevo sin estropear el que ya viene hecho.",
     "Instalar una tarjeta del Marketplace y usarla.",
     "Añadir tarjetas, cambiar sus opciones y saber qué entidad usa cada una.",
-    "Repartir el trabajo en un Home Assistant compartido sin pisaros.",
+    "Repartiros las instalaciones en un Home Assistant compartido.",
 ])
 
 # ------------------------------------------------------------------ 2
@@ -68,7 +68,7 @@ E.lista(doc, [
 E.cajon(doc, "¡OJO!", [
     "Normas de esta práctica:",
     "- **Sin inteligencia artificial.** No uses ChatGPT, Copilot ni ningún otro asistente de IA. "
-    "Sí puedes usar la ayuda oficial de HA (home-assistant.io), la página de cada tarjeta, tus apuntes y preguntar al profesor.",
+    "Sí puedes usar la ayuda de HA, la página de cada tarjeta, tus apuntes y al profesor.",
     "- **Cada uno, su dashboard.** Editad solo el vuestro: si dos cambian el mismo dashboard a la vez, "
     "lo que guarda uno puede borrar lo del otro.",
     "- **Del Marketplace se instala solo lo de la tabla**, y cada cosa **una sola vez** por grupo.",
@@ -79,19 +79,18 @@ E.cajon(doc, "¡OJO!", [
 
 # ------------------------------------------------------------------ 3
 E.h1(doc, "3. Paso a paso")
-E.parrafo(doc, "Cada paso te dice qué tienes que conseguir y dónde mirar. Cómo se hace exactamente lo "
-               "tienes que encontrar tú: prueba, mira las opciones y fíjate en lo que cambia.")
 
 E.h2(doc, "Paso 1 · Repartid el trabajo")
 E.parrafo(doc, "Lo que se instala del Marketplace vale para **todo el Home Assistant**: lo instala uno y lo usáis "
-               "todos. Poneos de acuerdo: **cada uno instala una tarjeta** (en los grupos de dos, uno instala dos). "
-               "Para no mover todos lo mismo a la vez, **cada uno usa su luz y su persiana**:")
-E.tabla(doc, ["", "Instala", "Para", "Su luz", "Su persiana", "Nombre"], [
-    ["**A**", "**Slider Button Card**", "la luz", "`light.tira_rgb`", "`cover.p_cocina`", ""],
-    ["**B**", "**Enhanced Shutter Card**", "la persiana", "`light.luz_salon_cajon`", "`cover.p_hab1`", ""],
-    ["**C**", "**Clock Weather Card**", "el tiempo y la hora", "`light.luz_escaleras1`", "`cover.p_pc`", ""],
-], anchos_cm=[0.9, 4.2, 2.9, 3.9, 3.1, 2.0], tam=9)
-E.nota(doc, "Escribid vuestro nombre en la última columna. En los grupos de dos, el C instala la suya el A o el B.")
+               "todos. Poneos de acuerdo **solo para esto**: **cada uno instala una tarjeta** (en los grupos de dos, "
+               "uno instala dos). Después, cada uno hace **su** dashboard con las mismas tres cosas.")
+E.tabla(doc, ["", "Instala", "Para", "Nombre"], [
+    ["**A**", "**Slider Button Card**", "la luz", ""],
+    ["**B**", "**Enhanced Shutter Card**", "la persiana", ""],
+    ["**C**", "**Clock Weather Card**", "el tiempo y la hora", ""],
+], anchos_cm=[0.9, 5.2, 4.4, 6.5], tam=9)
+E.nota(doc, "Escribid vuestro nombre en la última columna. Todos usáis la misma luz, `light.tira_rgb`, y la misma "
+            "persiana, `cover.p_cocina`.")
 
 E.h2(doc, "Paso 2 · Instala tu tarjeta")
 E.lista(doc, [
@@ -120,13 +119,13 @@ E.parrafo(doc, "Los dashboards se crean desde **Ajustes** (en el menú puede sal
                "de grupo (por ejemplo, «Casa 3 · ALM»). Haz que salga en la barra lateral.")
 
 E.h2(doc, "Paso 5 · La luz")
-E.parrafo(doc, "Añade una tarjeta **Slider Button Card** con **tu** luz. Toda la tarjeta es un deslizador: "
+E.parrafo(doc, "Añade una tarjeta **Slider Button Card** con la luz `light.tira_rgb`. Toda la tarjeta es un deslizador: "
                "comprueba que al arrastrar cambia el brillo y que al pulsar el icono se enciende y se apaga.")
 E.cajon(doc, "PISTA", "Si al añadir una tarjeta no sale la del Marketplace, recarga el navegador (Ctrl + F5): "
                       "el navegador guarda la lista antigua.")
 
 E.h2(doc, "Paso 6 · La persiana")
-E.parrafo(doc, "Añade una tarjeta **Enhanced Shutter Card** con **tu** persiana. Dibuja la ventana y la persiana: "
+E.parrafo(doc, "Añade una tarjeta **Enhanced Shutter Card** con la persiana `cover.p_cocina`. Dibuja la ventana y la persiana: "
                "súbela, bájala, párala a mitad y llévala a una posición tocando el dibujo. Mira si el dibujo y el "
                "estado de la persiana (abierta, cerrada, en %) coinciden.")
 
@@ -160,7 +159,7 @@ pregunta(doc, 5, "¿Qué diferencia hay entre una tarjeta **de serie** y una del
 E.h1(doc, "5. Qué tienes que entregar")
 E.lista(doc, [
     "**Una captura** de tu dashboard terminado (fuera del modo de edición) en la que se vean: "
-    "su nombre (grupo e iniciales), tu luz, tu persiana, la hora, el tiempo de ahora y la previsión.",
+    "su nombre (grupo e iniciales), la luz, la persiana, la hora, el tiempo de ahora y la previsión.",
     "**Las respuestas** a las cinco preguntas.",
     "Se entrega como te indique el profesor.",
 ])
@@ -171,8 +170,8 @@ E.tabla(doc, ["Criterio", "Bien", "A medias", "No", "Puntos"], [
      "Se cambió el que venía o el de otro", "1"],
     ["Instalación", "Tu tarjeta instalada y funcionando para todo el grupo", "Instalada, pero hubo que repetirla",
      "No la instaló", "1"],
-    ["Luz", "Slider Button Card con tu luz: brillo y encendido", "Funciona a medias", "No hay luz", "1,5"],
-    ["Persiana", "Enhanced Shutter Card con tu persiana: sube, baja y para", "Funciona a medias", "No hay persiana", "1,5"],
+    ["Luz", "Slider Button Card: brillo y encendido", "Funciona a medias", "No hay luz", "1,5"],
+    ["Persiana", "Enhanced Shutter Card: sube, baja y para", "Funciona a medias", "No hay persiana", "1,5"],
     ["Tiempo y hora", "Clock Weather Card: hora, tiempo de ahora y previsión", "Falta alguna de las tres", "No hay tiempo", "1,5"],
     ["Acabado", "Ordenado, con títulos, sin tarjetas sobrantes; captura clara",
      "Algo desordenado o la captura no se lee bien", "Sin captura", "1,5"],
