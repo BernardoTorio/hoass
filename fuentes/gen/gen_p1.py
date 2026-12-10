@@ -41,14 +41,14 @@ doc = E.nuevo_documento(
     titulo_corto="Práctica 1 · Dashboard del tiempo",
 )
 
-E.parrafo(doc, "**Grupo:** ______     **Nombres:** ______________________________________________", alineacion="izquierda", despues=4)
+E.parrafo(doc, "**Grupo:** ______     **Nombre:** ______________________________________________", alineacion="izquierda", despues=4)
 
 # ------------------------------------------------------------------ 1
 E.h1(doc, "1. Qué vas a hacer")
 E.parrafo(doc, "Vas a crear en tu Home Assistant un **dashboard nuevo** que enseñe solo dos cosas: "
                "**el tiempo** que hace en el instituto (ahora y la previsión de los próximos días) y "
                "**la hora con segundos**. Nada más: en esta práctica no se tocan los dispositivos "
-               "virtuales, ni las automatizaciones, ni MQTT.")
+               "virtuales, ni las automatizaciones, ni MQTT. **Cada uno del grupo hace el suyo**, a la vez.")
 E.parrafo(doc, "**Qué vas a aprender:**", despues=0, juntos=True)
 E.lista(doc, [
     "Entrar en el HA de tu grupo.",
@@ -68,8 +68,8 @@ E.cajon(doc, "¡OJO!", [
     "Normas de esta práctica:",
     "- **Sin inteligencia artificial.** No uses ChatGPT, Copilot ni ningún otro asistente de IA. "
     "Sí puedes usar la ayuda oficial de HA (home-assistant.io), tus apuntes y preguntar al profesor.",
-    "- **Uno edita y los demás miran.** Si dos del grupo cambian el dashboard a la vez, lo que guarda "
-    "uno puede borrar lo del otro. Turnaos.",
+    "- **Cada uno, su dashboard.** Editad solo el vuestro y no toquéis el de un compañero: si dos cambian "
+    "el mismo dashboard a la vez, lo que guarda uno puede borrar lo del otro.",
     "- **No cambies la ubicación de la casa** ni las cuentas de usuario, y no toques Mosquitto ni la "
     "integración MQTT.",
     "- **El reset lo borra todo.** Cuando el profesor hace el reset —normalmente entre clases—, tu VM "
@@ -90,9 +90,9 @@ E.parrafo(doc, "Para enseñar el tiempo, HA necesita una **entidad del tiempo**.
                "`entity_id` que empieza por `weather.…` (por ejemplo, el de una luz empieza por `light.…`). Ese dato lo da la integración **Met.no** "
                "(el instituto meteorológico de Noruega, gratis y sin registrarse).")
 E.lista(doc, [
-    "Mira en **Ajustes → Dispositivos y servicios** si ya está la integración Met.no.",
+    "Mira en **Ajustes → Dispositivos y servicios** si ya está la integración Met.no (es **común al grupo**).",
     "**Si ya está:** busca qué entidad `weather.…` ha creado y apunta su `entity_id` (pregunta 1).",
-    "**Si no está:** añádela desde esa misma pantalla, con el botón para añadir una integración. "
+    "**Si no está:** que la añada **solo uno** del grupo (si no, sale repetida), desde esa misma pantalla, con el botón para añadir una integración. "
     "Busca «Met.no» y sigue los pasos. Deja la ubicación que te propone.",
 ], numerada=True)
 E.cajon(doc, "PISTA", "Si no sabes qué entidad es, abre la integración: dentro verás su dispositivo y "
@@ -101,7 +101,7 @@ E.cajon(doc, "PISTA", "Si no sabes qué entidad es, abre la integración: dentro
 E.h2(doc, "Paso 3 · Crea un dashboard nuevo")
 E.parrafo(doc, "Los dashboards se crean desde **Ajustes** (en el menú puede salir como *Paneles de control*: es lo mismo "
                "que *dashboards*). Crea uno **vacío, desde cero** (no copies "
-               "el que ya viene hecho) y ponle de nombre **«Tiempo grupo N»** con tu número de grupo. "
+               "el que ya viene hecho) y ponle de nombre **«Tiempo N · tus iniciales»**, con tu número de grupo (por ejemplo, «Tiempo 3 · ALM»). "
                "Haz que salga en la barra lateral para encontrarlo fácil.")
 E.hueco_captura(doc, "Ajustes → pantalla de los dashboards, con el botón para añadir uno nuevo", alto_cm=2.4)
 
@@ -148,15 +148,15 @@ pregunta(doc, 5, "¿Por qué hemos creado un dashboard nuevo en vez de cambiar e
 E.h1(doc, "5. Qué tienes que entregar")
 E.lista(doc, [
     "**Una captura** del dashboard terminado (fuera del modo de edición) en la que se vean: "
-    "el nombre del dashboard con tu número de grupo, el tiempo de ahora, la previsión y la hora con segundos.",
+    "el nombre de **tu** dashboard (grupo e iniciales), el tiempo de ahora, la previsión y la hora con segundos.",
     "**Las respuestas** a las cinco preguntas.",
     "Se entrega como te indique el profesor.",
 ])
 
 E.h2(doc, "Cómo se valora")
 E.tabla(doc, ["Criterio", "Bien", "A medias", "No", "Puntos"], [
-    ["Dashboard nuevo", "Nuevo, vacío al empezar, con «Tiempo grupo N»", "Nuevo pero sin el nombre pedido",
-     "Se ha cambiado el que venía hecho", "1,5"],
+    ["Dashboard nuevo", "Nuevo, vacío al empezar, «Tiempo N · iniciales»", "Nuevo pero sin el nombre pedido",
+     "Se cambió el que venía o el de otro", "1,5"],
     ["Tiempo del IES", "Tiempo de ahora y previsión por días", "Solo una de las dos cosas",
      "No hay tiempo", "2,5"],
     ["Hora con segundos", "Los segundos se ven (y avanzan, en tu pantalla)", "Hora sin segundos", "No hay hora", "2,5"],
