@@ -6,7 +6,7 @@ Material de clase del bloque de **Home Assistant** del módulo de Instalaciones 
 
 | Tema | Qué es | Documento |
 |---|---|---|
-| **Tema 1 · Home Assistant** | Qué es Home Assistant, cómo está hecho y MQTT; nuestro servidor de prácticas; Práctica 1 (dashboard del tiempo) | [`tema1/2MT-HA-teoria.pdf`](tema1/2MT-HA-teoria.pdf) · [`tema1/2MT-HA-servidor.pdf`](tema1/2MT-HA-servidor.pdf) · [`tema1/2MT-HA-P1.pdf`](tema1/2MT-HA-P1.pdf) |
+| **Tema 1 · Home Assistant** | Qué es Home Assistant, cómo está hecho y MQTT; nuestro servidor de prácticas; Práctica 1 (luz, persiana y tiempo, con tarjetas del Marketplace) | [`tema1/2MT-HA-teoria.pdf`](tema1/2MT-HA-teoria.pdf) · [`tema1/2MT-HA-servidor.pdf`](tema1/2MT-HA-servidor.pdf) · [`tema1/2MT-HA-P1.pdf`](tema1/2MT-HA-P1.pdf) |
 | **Tema 2 · Configuración de IA con Home Assistant** | opencode, git, MCP, uso de skills y vibecoding (riesgos y buenas prácticas) | [`tema2/2MT-HA-T2-ia.pdf`](tema2/2MT-HA-T2-ia.pdf) · [`tema2/2MT-HA-P2.pdf`](tema2/2MT-HA-P2.pdf) (Práctica 2: tu tema en GitHub) |
 
 Hojas sueltas: [`hojas/2MT-HA-hoja1-tu-home-assistant.pdf`](hojas/2MT-HA-hoja1-tu-home-assistant.pdf) (cómo entrar, normas y dispositivos) y [`hojas/2MT-HA-hoja2-chuleta-mqtt.pdf`](hojas/2MT-HA-hoja2-chuleta-mqtt.pdf) (chuleta MQTT de los dispositivos virtuales).

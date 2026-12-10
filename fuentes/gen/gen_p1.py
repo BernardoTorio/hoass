@@ -35,26 +35,27 @@ def pregunta(doc, n, texto, renglones=2):
     E._hueco(doc, 5)
 
 
+
 doc = E.nuevo_documento(
     "Práctica 1 de Home Assistant",
-    "Dashboard del tiempo",
-    titulo_corto="Práctica 1 · Dashboard del tiempo",
+    "Tu dashboard: luz, persiana y tiempo",
+    titulo_corto="Práctica 1 · Luz, persiana y tiempo",
 )
 
 E.parrafo(doc, "**Grupo:** ______     **Nombre:** ______________________________________________", alineacion="izquierda", despues=4)
 
 # ------------------------------------------------------------------ 1
 E.h1(doc, "1. Qué vas a hacer")
-E.parrafo(doc, "Vas a crear en tu Home Assistant un **dashboard nuevo** que enseñe solo dos cosas: "
-               "**el tiempo** que hace en el instituto (ahora y la previsión de los próximos días) y "
-               "**la hora con segundos**. Nada más: en esta práctica no se tocan los dispositivos "
-               "virtuales, ni las automatizaciones, ni MQTT. **Cada uno del grupo hace el suyo**, a la vez.")
+E.parrafo(doc, "Vas a crear en tu Home Assistant un **dashboard nuevo** con **tres cosas**: una **luz**, una "
+               "**persiana** y **el tiempo con la hora**. Cada una con una tarjeta que **no viene de serie**: "
+               "se instala desde el **Marketplace** de Home Assistant (la tienda de añadidos de la comunidad, lo que "
+               "antes se llamaba HACS). **Cada uno del grupo hace su propio dashboard**, a la vez, y todos hacéis lo mismo.")
 E.parrafo(doc, "**Qué vas a aprender:**", despues=0, juntos=True)
 E.lista(doc, [
-    "Entrar en el HA de tu grupo.",
     "Crear un dashboard nuevo sin estropear el que ya viene hecho.",
-    "Añadir tarjetas a un dashboard y cambiar sus opciones.",
-    "Saber qué entidad usa cada tarjeta y de qué integración sale.",
+    "Instalar una tarjeta del Marketplace y usarla.",
+    "Añadir tarjetas, cambiar sus opciones y saber qué entidad usa cada una.",
+    "Repartir el trabajo en un Home Assistant compartido sin pisaros.",
 ])
 
 # ------------------------------------------------------------------ 2
@@ -67,13 +68,13 @@ E.lista(doc, [
 E.cajon(doc, "¡OJO!", [
     "Normas de esta práctica:",
     "- **Sin inteligencia artificial.** No uses ChatGPT, Copilot ni ningún otro asistente de IA. "
-    "Sí puedes usar la ayuda oficial de HA (home-assistant.io), tus apuntes y preguntar al profesor.",
-    "- **Cada uno, su dashboard.** Editad solo el vuestro y no toquéis el de un compañero: si dos cambian "
-    "el mismo dashboard a la vez, lo que guarda uno puede borrar lo del otro.",
-    "- **No cambies la ubicación de la casa** ni las cuentas de usuario, y no toques Mosquitto ni la "
-    "integración MQTT.",
-    "- **El reset lo borra todo.** Cuando el profesor hace el reset —normalmente entre clases—, tu VM "
-    "vuelve a la instantánea `limpio` y se borra todo lo que hayas hecho: haz la captura **antes de irte**.",
+    "Sí puedes usar la ayuda oficial de HA (home-assistant.io), la página de cada tarjeta, tus apuntes y preguntar al profesor.",
+    "- **Cada uno, su dashboard.** Editad solo el vuestro: si dos cambian el mismo dashboard a la vez, "
+    "lo que guarda uno puede borrar lo del otro.",
+    "- **Del Marketplace se instala solo lo de la tabla**, y cada cosa **una sola vez** por grupo.",
+    "- **No cambies la ubicación de la casa** ni las cuentas de usuario, y no toques Mosquitto ni la integración MQTT.",
+    "- **El reset lo borra todo**, también lo instalado. Cuando el profesor hace el reset —normalmente entre "
+    "clases—, tu VM vuelve a la instantánea `limpio`: haz la captura **antes de irte**.",
 ])
 
 # ------------------------------------------------------------------ 3
@@ -81,85 +82,98 @@ E.h1(doc, "3. Paso a paso")
 E.parrafo(doc, "Cada paso te dice qué tienes que conseguir y dónde mirar. Cómo se hace exactamente lo "
                "tienes que encontrar tú: prueba, mira las opciones y fíjate en lo que cambia.")
 
-E.h2(doc, "Paso 1 · Entra en tu HA")
-E.parrafo(doc, "Abre el navegador, escribe la dirección de tu grupo y entra con tu usuario. "
-               "Fíjate en la barra lateral de la izquierda: ahí salen los dashboards y, abajo, **Ajustes**.")
+E.h2(doc, "Paso 1 · Repartid el trabajo")
+E.parrafo(doc, "Lo que se instala del Marketplace vale para **todo el Home Assistant**: lo instala uno y lo usáis "
+               "todos. Poneos de acuerdo: **cada uno instala una tarjeta** (en los grupos de dos, uno instala dos). "
+               "Para no mover todos lo mismo a la vez, **cada uno usa su luz y su persiana**:")
+E.tabla(doc, ["", "Instala", "Para", "Su luz", "Su persiana", "Nombre"], [
+    ["**A**", "**Slider Button Card**", "la luz", "`light.tira_rgb`", "`cover.p_cocina`", ""],
+    ["**B**", "**Enhanced Shutter Card**", "la persiana", "`light.luz_salon_cajon`", "`cover.p_hab1`", ""],
+    ["**C**", "**Clock Weather Card**", "el tiempo y la hora", "`light.luz_escaleras1`", "`cover.p_pc`", ""],
+], anchos_cm=[0.9, 4.2, 2.9, 3.9, 3.1, 2.0], tam=9)
+E.nota(doc, "Escribid vuestro nombre en la última columna. En los grupos de dos, el C instala la suya el A o el B.")
 
-E.h2(doc, "Paso 2 · ¿Tienes ya una entidad del tiempo?")
-E.parrafo(doc, "Para enseñar el tiempo, HA necesita una **entidad del tiempo**. Todas tienen un "
-               "`entity_id` que empieza por `weather.…` (por ejemplo, el de una luz empieza por `light.…`). Ese dato lo da la integración **Met.no** "
-               "(el instituto meteorológico de Noruega, gratis y sin registrarse).")
+E.h2(doc, "Paso 2 · Instala tu tarjeta")
 E.lista(doc, [
-    "Mira en **Ajustes → Dispositivos y servicios** si ya está la integración Met.no (es **común al grupo**).",
-    "**Si ya está:** busca qué entidad `weather.…` ha creado y apunta su `entity_id` (pregunta 1).",
-    "**Si no está:** que la añada **solo uno** del grupo (si no, sale repetida), desde esa misma pantalla, con el botón para añadir una integración. "
-    "Busca «Met.no» y sigue los pasos. Deja la ubicación que te propone.",
+    "Entra en tu HA y ve a **Ajustes → Marketplace**. La primera vez sale un aviso: léelo y acéptalo.",
+    "Busca **tu** tarjeta (la de la tabla), abre su página y fíjate en quién la hace y cuántos la usan.",
+    "Pulsa **Instalar**. Cuando acabe, recarga el navegador y **avisa a tus compañeros** para que recarguen también.",
 ], numerada=True)
-E.cajon(doc, "PISTA", "Si no sabes qué entidad es, abre la integración: dentro verás su dispositivo y "
-                      "sus entidades. Al pulsar en una entidad, en sus ajustes sale el `entity_id`.")
+E.hueco_captura(doc, "Ajustes → Marketplace, con la página de una tarjeta y el botón Instalar", alto_cm=2.4)
+E.cajon(doc, "¿POR QUÉ?", "¿Por qué no instalamos todo lo que nos guste? Cada añadido lo hace una persona de la "
+                          "comunidad, no Home Assistant: puede fallar al actualizar o dejar de mantenerse. En una "
+                          "casa de verdad se instala **lo justo** y de autores con muchos usuarios.")
 
-E.h2(doc, "Paso 3 · Crea un dashboard nuevo")
-E.parrafo(doc, "Los dashboards se crean desde **Ajustes** (en el menú puede salir como *Paneles de control*: es lo mismo "
-               "que *dashboards*). Crea uno **vacío, desde cero** (no copies "
-               "el que ya viene hecho) y ponle de nombre **«Tiempo N · tus iniciales»**, con tu número de grupo (por ejemplo, «Tiempo 3 · ALM»). "
-               "Haz que salga en la barra lateral para encontrarlo fácil.")
-E.hueco_captura(doc, "Ajustes → pantalla de los dashboards, con el botón para añadir uno nuevo", alto_cm=2.4)
-
-E.h2(doc, "Paso 4 · Añade el tiempo: ahora y los próximos días")
-E.parrafo(doc, "Abre tu dashboard y ponlo en modo de edición (el lápiz de arriba a la derecha). "
-               "Añade **una tarjeta** que use tu entidad `weather.…` y que enseñe **a la vez** el tiempo "
-               "de ahora y la **previsión por días**. Recuerda: un dashboard puede tener varias **vistas** (como "
-               "pestañas), y cada vista tiene sus tarjetas.")
-E.cajon(doc, "PISTA", "Al añadir una tarjeta puedes buscar por el nombre de la tarjeta o elegir primero "
-                      "la entidad. Hay varias tarjetas que aceptan una entidad del tiempo, pero no todas "
-                      "enseñan la previsión. Mira las opciones de la tarjeta hasta que salgan los próximos días.")
-
-E.h2(doc, "Paso 5 · Añade la hora con segundos")
-E.parrafo(doc, "Añade otra tarjeta que enseñe **la hora con los segundos corriendo**. HA trae de serie "
-               "una tarjeta pensada solo para esto: búscala y revisa **todas** sus opciones.")
-E.cajon(doc, "PISTA", "Si los segundos no salen a la primera, no busques otra tarjeta todavía: mira las "
-                      "opciones de esa misma tarjeta (estilo, tamaño, formato de la hora…). No hace falta "
-                      "instalar nada.")
-
-E.h2(doc, "Paso 6 · Ordena, guarda y comprueba")
+E.h2(doc, "Paso 3 · ¿Tienes ya una entidad del tiempo?")
+E.parrafo(doc, "Para enseñar el tiempo, HA necesita una **entidad del tiempo** (`weather.…`). Ese dato lo da la "
+               "integración **Met.no** (el instituto meteorológico de Noruega, gratis y sin registrarse).")
 E.lista(doc, [
-    "Pon las tarjetas ordenadas, con un título que se entienda, y quita lo que sobre.",
-    "Guarda y sal del modo de edición.",
-    "Comprueba que la previsión es del instituto y que los segundos avanzan solos.",
+    "Mira en **Ajustes → Dispositivos y servicios** si ya está Met.no (es **común al grupo**).",
+    "**Si ya está:** busca qué entidad `weather.…` ha creado y apunta su `entity_id` (pregunta 1).",
+    "**Si no está:** que la añada **solo uno** del grupo (si no, sale repetida), desde esa misma pantalla, "
+    "con el botón para añadir una integración. Deja la ubicación que te propone.",
+], numerada=True)
+
+E.h2(doc, "Paso 4 · Crea tu dashboard")
+E.parrafo(doc, "Los dashboards se crean desde **Ajustes** (en el menú puede salir como *Paneles de control*). "
+               "Crea uno **vacío, desde cero** y ponle de nombre **«Casa N · tus iniciales»**, con tu número "
+               "de grupo (por ejemplo, «Casa 3 · ALM»). Haz que salga en la barra lateral.")
+
+E.h2(doc, "Paso 5 · La luz")
+E.parrafo(doc, "Añade una tarjeta **Slider Button Card** con **tu** luz. Toda la tarjeta es un deslizador: "
+               "comprueba que al arrastrar cambia el brillo y que al pulsar el icono se enciende y se apaga.")
+E.cajon(doc, "PISTA", "Si al añadir una tarjeta no sale la del Marketplace, recarga el navegador (Ctrl + F5): "
+                      "el navegador guarda la lista antigua.")
+
+E.h2(doc, "Paso 6 · La persiana")
+E.parrafo(doc, "Añade una tarjeta **Enhanced Shutter Card** con **tu** persiana. Dibuja la ventana y la persiana: "
+               "súbela, bájala, párala a mitad y llévala a una posición tocando el dibujo. Mira si el dibujo y el "
+               "estado de la persiana (abierta, cerrada, en %) coinciden.")
+
+E.h2(doc, "Paso 7 · El tiempo y la hora")
+E.parrafo(doc, "Añade una tarjeta **Clock Weather Card** con tu entidad `weather.…`. Tiene que enseñar la hora, "
+               "el tiempo de ahora y la **previsión de los próximos días**. Revisa **todas** sus opciones.")
+E.cajon(doc, "EN EL TALLER", "**Si te sobra tiempo:** consigue que la hora salga **con segundos** (busca el "
+        "formato de la hora en las opciones), o añade la tarjeta de serie *Tiempo* y compara las dos.")
+
+E.h2(doc, "Paso 8 · Ordena, guarda y comprueba")
+E.lista(doc, [
+    "Pon las tres tarjetas ordenadas, con un título que se entienda, y quita lo que sobre.",
+    "Guarda y sal del modo de edición. Prueba otra vez la luz y la persiana.",
     "Haz la captura (Windows + Mayús + S) **antes de irte**.",
 ], numerada=True)
 
-E.cajon(doc, "EN EL TALLER", "**Si te sobra tiempo:** añade una segunda tarjeta con la previsión "
-        "**por horas**, o cambia el reloj a otro estilo y compáralos. Sin salirte del tema.")
-
 # ------------------------------------------------------------------ 4
-E.h1(doc, "4. Preguntas", salto_pagina=True)
+E.h1(doc, "4. Preguntas")
 E.parrafo(doc, "Contesta con tus palabras, en frases cortas.", despues=2)
-pregunta(doc, 1, "¿Qué `entity_id` usa tu tarjeta del tiempo? ¿De qué integración sale?", 2)
+pregunta(doc, 1, "¿Qué `entity_id` usan tus tres tarjetas? ¿De qué integración sale la del tiempo?", 3)
 pregunta(doc, 2, "No has escrito las coordenadas del instituto en ningún sitio. ¿De dónde saca HA "
-                 "la ubicación para el tiempo?", 3)
-pregunta(doc, 3, "HA puede tener una entidad que da la hora, `sensor.time`, pero solo cambia una vez por "
-                 "minuto. ¿Te serviría para tu reloj con segundos? ¿Por qué?", 3)
+                 "la ubicación para el tiempo?", 2)
+pregunta(doc, 3, "Solo uno del grupo ha instalado cada tarjeta, pero la habéis usado todos. ¿Por qué? "
+                 "¿Y por qué no hacía falta crear la luz ni la persiana otra vez?", 3)
 pregunta(doc, 4, "Explica la diferencia entre **dashboard**, **vista** y **tarjeta**. Pon como ejemplo "
                  "lo que has hecho en esta práctica.", 3)
-pregunta(doc, 5, "¿Por qué hemos creado un dashboard nuevo en vez de cambiar el que ya viene hecho?", 3)
+pregunta(doc, 5, "¿Qué diferencia hay entre una tarjeta **de serie** y una del **Marketplace**? "
+                 "¿Qué riesgo tiene instalar muchas del Marketplace?", 3)
 
 # ------------------------------------------------------------------ 5
 E.h1(doc, "5. Qué tienes que entregar")
 E.lista(doc, [
-    "**Una captura** del dashboard terminado (fuera del modo de edición) en la que se vean: "
-    "el nombre de **tu** dashboard (grupo e iniciales), el tiempo de ahora, la previsión y la hora con segundos.",
+    "**Una captura** de tu dashboard terminado (fuera del modo de edición) en la que se vean: "
+    "su nombre (grupo e iniciales), tu luz, tu persiana, la hora, el tiempo de ahora y la previsión.",
     "**Las respuestas** a las cinco preguntas.",
     "Se entrega como te indique el profesor.",
 ])
 
 E.h2(doc, "Cómo se valora")
 E.tabla(doc, ["Criterio", "Bien", "A medias", "No", "Puntos"], [
-    ["Dashboard nuevo", "Nuevo, vacío al empezar, «Tiempo N · iniciales»", "Nuevo pero sin el nombre pedido",
-     "Se cambió el que venía o el de otro", "1,5"],
-    ["Tiempo del IES", "Tiempo de ahora y previsión por días", "Solo una de las dos cosas",
-     "No hay tiempo", "2,5"],
-    ["Hora con segundos", "Los segundos se ven (y avanzan, en tu pantalla)", "Hora sin segundos", "No hay hora", "2,5"],
+    ["Dashboard nuevo", "Nuevo, vacío al empezar, «Casa N · iniciales»", "Nuevo pero sin el nombre pedido",
+     "Se cambió el que venía o el de otro", "1"],
+    ["Instalación", "Tu tarjeta instalada y funcionando para todo el grupo", "Instalada, pero hubo que repetirla",
+     "No la instaló", "1"],
+    ["Luz", "Slider Button Card con tu luz: brillo y encendido", "Funciona a medias", "No hay luz", "1,5"],
+    ["Persiana", "Enhanced Shutter Card con tu persiana: sube, baja y para", "Funciona a medias", "No hay persiana", "1,5"],
+    ["Tiempo y hora", "Clock Weather Card: hora, tiempo de ahora y previsión", "Falta alguna de las tres", "No hay tiempo", "1,5"],
     ["Acabado", "Ordenado, con títulos, sin tarjetas sobrantes; captura clara",
      "Algo desordenado o la captura no se lee bien", "Sin captura", "1,5"],
     ["Respuestas", "Las cinco bien explicadas", "Alguna mal o incompleta", "Sin contestar", "2"],
