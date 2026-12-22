@@ -173,6 +173,9 @@ def main():
         ["En **tu PC**", "**ha-mcp**, dentro de tu HA", "ha-mcp en HA y su dirección en el opencode del PC"],
     ], anchos_cm=[4.6, 7.4, 5.0], tam=9.5)
     E.parrafo(doc, "Las herramientas de la app OpenCode tienen otros nombres que las de ha-mcp, pero se trabaja igual.")
+    E.cajon(doc, "¡OJO!", "En la app verás dos nombres: `homeassistant` es el suyo y tiene que poner **Connected**. "
+                          "`homeassistant_native` es el oficial de HA y pone **Error** si no está activado. **No pasa nada**: "
+                          "no lo usamos.")
     E.cajon(doc, "¿POR QUÉ?", ["**¿Y por qué no el oficial?** Porque es **reciente y mejora muy deprisa**, pero todavía le "
                                "falta lo que necesitamos, **editar dashboards y automatizaciones**:",
                                "- en la 2026.10 pasó a activarse con un clic;",

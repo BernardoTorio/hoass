@@ -335,8 +335,10 @@ def main():
                          "- Antes de cambiar nada, enséñame el plan. Un cambio cada vez.\n"
                          "- Después de cada cambio, comprueba la configuración.",
                     titulo="Ejemplo de AGENTS.md")
-    E.hueco_captura(doc, "opencode pidiendo permiso antes de usar una herramienta o editar un fichero, con las opciones "
-                         "de aceptar o rechazar a la vista", alto_cm=4.2)
+    E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_opencode_permiso.png"), 8.5,
+             "opencode pide permiso para crear un fichero y enseña lo que va a escribir.")
+    E.parrafo(doc, "**Allow once**: le dejas solo esta vez (es la que usamos). **Always allow**: le dejas siempre, sin volver "
+                   "a preguntar (evítala). **Reject**: no le dejas.")
 
     E.h2(doc, "1.8 Cómo pedir las cosas")
     E.parrafo(doc, "La IA no sabe lo que tienes en la cabeza. Una buena petición dice **cuatro cosas**: qué hay, qué "
@@ -449,8 +451,8 @@ def main():
                          "IA:  git add .\n"
                          "     git commit -m \"Añade dashboard de persianas del grupo 3\"",
                     titulo="Una sesión normal: tú pides y la IA ejecuta")
-    E.hueco_captura(doc, "opencode en HA ejecutando «git add .» y «git commit» después de pedírselo, "
-                         "con el mensaje del commit a la vista", alto_cm=3.6)
+    E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_opencode_commit.png"), 10.5,
+             "Se lo pides con tus palabras y opencode ejecuta git add y git commit. «925e6fd» es el identificador del commit.")
 
     E.h2(doc, "2.5 Consultar y volver atrás")
     E.parrafo(doc, "Aquí es donde hace falta **entender la estructura**: como cada commit es una foto con su mensaje "
