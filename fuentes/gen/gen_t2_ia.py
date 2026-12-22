@@ -218,7 +218,7 @@ def main():
 
     E.h2(doc, "1.2 Dónde lo usamos: en HA y en tu PC")
     E.tabla(doc, ["", "opencode en Home Assistant", "opencode en tu PC"], [
-        ["Qué es", "Una app de HA: un terminal dentro del navegador, en la barra lateral", "La aplicación de escritorio o el programa de terminal"],
+        ["Qué es", "Una app de HA: se abre en el navegador, desde la barra lateral", "La aplicación de escritorio o el programa de terminal"],
         ["Qué ve", "Los **ficheros de configuración** de tu HA (la carpeta `/config`) y sus registros",
          "Las carpetas de tu PC que le abras. HA lo ve **solo por MCP**"],
         ["Para qué", "Editar YAML, buscar en los registros, usar **git** sobre tu configuración",
@@ -230,7 +230,7 @@ def main():
         "**Configuración → Apps → Instalar app**: se abre la **Tienda de aplicaciones**.",
         "Menú **⋮ → Repositorios → Añadir** y pega `https://github.com/magnusoverli/opencode`.",
         "Busca **OpenCode** (no «OpenCode Beta»), pulsa **Instalar**, activa **Mostrar en el panel lateral** y pulsa **Iniciar**.",
-        "Ábrela desde la barra lateral (la primera vez tarda un poco) y escribe `opencode` en el terminal.",
+        "Ábrela desde la barra lateral. La primera vez tarda un poco. **Se abre directamente opencode**, listo para escribir.",
     ], numerada=True)
     E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_opencode_tienda.png"), 9.5,
              "La buena es «OpenCode», en la Tienda de aplicaciones.")
@@ -238,8 +238,8 @@ def main():
                           "e integraciones. El opencode con terminal es una **app** y está en la **Tienda de aplicaciones**.")
     E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_opencode_info.png"), 10.5,
              "La app ya instalada y todavía detenida. Si no arranca, mira la pestaña Registro (apartado 1.9).")
-    E.hueco_captura(doc, "La app de opencode abierta desde la barra lateral de Home Assistant, con el terminal y el cursor "
-                         "listo para escribir", alto_cm=4.2)
+    E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_opencode_abierto.png"), 10.5,
+             "opencode abierto en HA. Debajo del recuadro para escribir se ve el agente (Build) y el modelo gratuito.")
     E.cajon(doc, "¡OJO!", "En HA, **guardar un fichero no es aplicarlo**. Después de cambiar YAML hay que **comprobar la "
                           "configuración** y **recargar** (o reiniciar). Pídele a la IA que lo compruebe antes de dar nada por hecho.")
 
@@ -267,7 +267,7 @@ def main():
                            "petición más y hace lo que entiende.",
                            "Antes de escribir, mira **dónde estás**."])
     E.tabla(doc, ["Dónde abres opencode", "Qué ves"], [
-        ["En **Home Assistant**", "La app de opencode abre un terminal dentro del navegador, en la barra lateral, y en él se arranca opencode"],
+        ["En **Home Assistant**", "La app abre **directamente opencode** en el navegador. No tienes que escribir ninguna orden para arrancarlo"],
         ["En tu **PC**, en un terminal", "Abres el terminal de Windows y escribes `opencode`"],
         ["En tu **PC**, como aplicación", "Una ventana normal, sin terminal a la vista. Por dentro es el mismo opencode"],
     ], anchos_cm=[5.0, 12.0], tam=9.5)
@@ -292,9 +292,10 @@ def main():
                            "- nada que no enseñarías en la pizarra."])
 
     E.h2(doc, "1.5 Primeros pasos")
-    E.parrafo(doc, "opencode trabaja **dentro de una carpeta**: lo que hay en ella es su «proyecto». Se entra en la "
-                   "carpeta y se arranca:")
-    E.bloque_codigo(doc, "cd /config        (en HA: la carpeta de configuración)\nopencode")
+    E.parrafo(doc, "En **Home Assistant** opencode ya está abierto, y tu configuración está en la carpeta "
+                   "`/homeassistant` (es la misma que `/config`). En el **PC**, opencode trabaja **dentro de una "
+                   "carpeta**, que es su «proyecto»: se entra en ella y se arranca:")
+    E.bloque_codigo(doc, "cd mi-carpeta        (la carpeta donde vas a trabajar)\nopencode")
     E.parrafo(doc, "Después escribes lo que quieres, con tus palabras, y pulsas **Intro**.")
     E.cajon(doc, "IDEA CLAVE", "opencode tiene **muchísimas** opciones: agentes a medida, órdenes propias, temas, "
                                "servidores… **Casi todo nos queda fuera.** Para trabajar en clase basta con estas seis cosas:")
@@ -326,7 +327,7 @@ def main():
         "antes). Cuando pregunte, **lee** qué quiere hacer: qué fichero, qué comando, qué herramienta.",
         "**Instrucciones del proyecto.** En un fichero de texto (lo habitual es `AGENTS.md`) le dejas escrito lo que "
         "tiene que saber siempre: cómo se llaman tus cosas, qué no debe tocar, cómo quieres que trabaje. Lo lee al "
-        "empezar cada sesión.",
+        "empezar cada sesión. En la app de HA, tus normas van en `/homeassistant/AGENTS.local.md`.",
     ])
     E.bloque_codigo(doc, "# Mi Home Assistant (Grupo 3)\n"
                          "- Es un HA de prácticas con dispositivos virtuales (fabricante «Virtual (aula)»).\n"
@@ -448,7 +449,7 @@ def main():
                          "IA:  git add .\n"
                          "     git commit -m \"Añade dashboard de persianas del grupo 3\"",
                     titulo="Una sesión normal: tú pides y la IA ejecuta")
-    E.hueco_captura(doc, "opencode en el terminal de HA ejecutando «git add .» y «git commit» después de pedírselo, "
+    E.hueco_captura(doc, "opencode en HA ejecutando «git add .» y «git commit» después de pedírselo, "
                          "con el mensaje del commit a la vista", alto_cm=3.6)
 
     E.h2(doc, "2.5 Consultar y volver atrás")
