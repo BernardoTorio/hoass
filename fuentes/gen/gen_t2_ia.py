@@ -2,6 +2,7 @@
 """2MT-HA-T2-ia: Tema 2 · Configuración de IA con Home Assistant (alumnado).
 Apartados: 1 opencode · 2 git · 3 MCP · 4 uso de skills · 5 vibecoding (riesgos y buenas prácticas).
 El apartado 3 sale del mismo texto que gen_ia_mcp.py (fuente única). Sin contraseñas, sin IPs y sin datos personales."""
+import os
 import re
 import sys
 sys.path.insert(0, "/home/claude/herr")
@@ -224,6 +225,17 @@ def main():
          "Dashboards y automatizaciones por MCP, documentación, tus apuntes"],
         ["Ojo", "Lo que hace ahí va **directo a tu HA**", "No puede tocar los ficheros de HA; solo lo que deje el servidor MCP"],
     ], anchos_cm=[2.2, 7.4, 7.4], negrita_col0=True, tam=9)
+    E.parrafo(doc, "**Cómo se instala en Home Assistant:**", despues=0, juntos=True)
+    E.lista(doc, [
+        "**Configuración → Apps → Instalar app**: se abre la **Tienda de aplicaciones**.",
+        "Menú **⋮ → Repositorios → Añadir** y pega `https://github.com/magnusoverli/opencode`.",
+        "Busca **OpenCode** (no «OpenCode Beta»), pulsa **Instalar** y después **Iniciar**.",
+        "Ábrela desde la barra lateral y escribe `opencode` en el terminal.",
+    ], numerada=True)
+    E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_opencode_tienda.png"), 9.5,
+             "La buena es «OpenCode», en la Tienda de aplicaciones.")
+    E.cajon(doc, "¡OJO!", "Si buscas «opencode» en el **Marketplace** también sale algo, pero **no es esto**: ahí hay tarjetas "
+                          "e integraciones. El opencode con terminal es una **app** y está en la **Tienda de aplicaciones**.")
     E.hueco_captura(doc, "La app de opencode abierta desde la barra lateral de Home Assistant, con el terminal y el cursor "
                          "listo para escribir", alto_cm=4.2)
     E.cajon(doc, "¡OJO!", "En HA, **guardar un fichero no es aplicarlo**. Después de cambiar YAML hay que **comprobar la "
