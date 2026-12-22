@@ -582,9 +582,8 @@ def documento(figs):
               "HA. El Virtual Bridge tiene además la entidad `switch.virtual_bridge_permit_join`.", alineacion="izquierda")
     E.parrafo(doc, "Las respuestas del simulador llegan a `virtual/bridge/response/…` y sus avisos, a "
               "`virtual/bridge/logging`. Escucha `virtual/bridge/#` para verlo todo.", alineacion="izquierda")
-    E.hueco_captura(doc, "Pantalla Publicar un paquete (MQTT → Configuración de MQTT) con el tema "
-                         "virtual/bridge/request/permit_join y la carga {\"time\": 254} escritos",
-                    alto_cm=5.5)
+    E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_publicar.png"), 12,
+             "Publicar un paquete: el tema en «Topic» y el mensaje en «Payload». Esta orden abre el emparejamiento.")
     E.cajon(doc, "¡OJO!", [
         "Límites del simulador:",
         "- Nombres solo con **minúsculas, números y `_`** (nada de espacios, tildes ni mayúsculas).",
