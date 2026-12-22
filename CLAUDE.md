@@ -20,7 +20,7 @@ Material de clase del bloque de Home Assistant: Tema 1 (Home Assistant y MQTT) y
 ## Decisiones del Tema 2
 - Modelos gratuitos de opencode; opencode en la VM de Home Assistant y en el PC del alumno.
 - Una cuenta de GitHub por alumno.
-- Servidor MCP: ha-mcp por ahora; el oficial de Home Assistant es reciente y mejora rápido.
+- Servidor MCP: en la VM, el que trae la app OpenCode; en el PC del alumno, ha-mcp por ahora; el oficial de Home Assistant es reciente y mejora rápido.
 
 ## Web y tests
 - `index.html` es la portada (Tema 1, Tema 2, Hojas y Tests, con `#tema1`, `#tema2`, `#hojas` y `#tests`). Solo se ve como web si se activa GitHub Pages en el repositorio.

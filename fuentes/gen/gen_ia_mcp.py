@@ -107,7 +107,8 @@ def main():
 
     # ------------------------------------------------------------------ 2
     E.h1(doc, "2. Dos servidores MCP para Home Assistant")
-    E.parrafo(doc, "Para HA hay dos servidores MCP distintos. Hacen cosas parecidas, pero no llegan igual de lejos.")
+    E.parrafo(doc, "Para HA hay varios servidores MCP. Los dos más conocidos hacen cosas parecidas, pero no llegan "
+                   "igual de lejos. Además, la app OpenCode trae el suyo (lo verás en «Cuál usamos en clase»).")
 
     E.h2(doc, "2.1 ha-mcp: el de la comunidad")
     E.parrafo(doc, "**ha-mcp** es un proyecto de la comunidad (está en GitHub, en `homeassistant-ai/ha-mcp`). **No es oficial** "
@@ -155,29 +156,31 @@ def main():
         ["Cómo llega", "Se instala aparte, dentro de HA", "Viene con HA: se activa en Configuración → Sistema → IA"],
         ["Herramientas", "Más de 80", "Pocas, en grupos"],
         ["Leer entidades, registros e historial y mandar órdenes", "Sí", "Sí"],
-        ["Crear y editar automatizaciones", "Sí", "No"],
-        ["Crear y editar dashboards", "Sí", "No"],
+        ["Crear y editar automatizaciones y dashboards", "Sí", "No"],
         ["Plantillas y copias de seguridad", "Sí", "No"],
         ["Solo lectura", "Sí (modo y dirección de solo lectura)", "Sí (opción del servidor)"],
         ["Cómo se entra", "Dirección con parte secreta (o usuario de HA)", "Usuario de HA, por defecto administrador"],
         ["Actualizaciones", "Van por su cuenta: a veces un cambio rompe algo", "Llegan con cada versión de HA"],
-        ["Gasto de la IA", "Mayor: hay muchas herramientas que describir", "Menor: es ligero"],
+        ["Gasto de la IA", "Mayor: muchas herramientas", "Menor: es ligero"],
     ], anchos_cm=[5.2, 5.9, 5.9], negrita_col0=True, tam=9)
 
     # ------------------------------------------------------------------ 4
     E.h1(doc, "4. Cuál usamos en clase")
-    E.parrafo(doc, "En clase usamos **ha-mcp**. La razón es sencilla: vamos a pedirle a la IA que nos ayude a hacer "
-                   "**dashboards y automatizaciones**, y hoy eso solo lo hace ha-mcp.")
+    E.parrafo(doc, "Depende de **dónde abras opencode**:")
+    E.tabla(doc, ["Dónde abres opencode", "Servidor MCP", "Qué hay que instalar"], [
+        ["En **Home Assistant** (la app)", "El que **ya trae la app OpenCode**: lee estados y registros y ayuda con "
+                                           "automatizaciones y dashboards", "**Nada más**"],
+        ["En **tu PC**", "**ha-mcp**, dentro de tu HA", "ha-mcp en HA y su dirección en el opencode del PC"],
+    ], anchos_cm=[4.6, 7.4, 5.0], tam=9.5)
+    E.parrafo(doc, "Las herramientas de la app OpenCode tienen otros nombres que las de ha-mcp, pero se trabaja igual.")
     E.cajon(doc, "¿POR QUÉ?", ["**¿Y por qué no el oficial?** Porque es **reciente y mejora muy deprisa**, pero todavía le "
-                               "falta lo que necesitamos:",
-                               "- nació en la versión 2025.2;",
+                               "falta lo que necesitamos, **editar dashboards y automatizaciones**:",
                                "- en la 2026.10 pasó a activarse con un clic;",
-                               "- en la 2026.11 ganó casi todo lo de diagnóstico: información del sistema, buscar y llamar "
-                               "acciones, listar y recargar integraciones.",
-                               "Cuando sepa editar dashboards y automatizaciones, será la opción natural. Lo que aprendas "
+                               "- en la 2026.11 ganó casi todo lo de diagnóstico.",
+                               "Cuando sepa hacerlo, será la opción natural. Lo que aprendas "
                                "aquí te vale igual: **cambia el servidor, no la forma de trabajar**."])
-    E.cajon(doc, "PISTA", "Se pueden tener los dos: ha-mcp para trabajar y el oficial en **solo lectura** para consultas. "
-                          "Pero **no conectes los dos a la vez en el mismo cliente**: la IA ve herramientas repetidas y se lía.")
+    E.cajon(doc, "PISTA", "Se pueden tener varios: uno para trabajar y el oficial en **solo lectura** para consultas. "
+                          "Pero **no conectes dos parecidos a la vez en el mismo cliente**: la IA ve herramientas repetidas y se lía.")
 
     # ------------------------------------------------------------------ 5
     E.h1(doc, "5. Trabajar con cabeza")

@@ -206,7 +206,7 @@ def main():
         ["Modelo", "El «cerebro»: la IA que lee y escribe texto. Está en internet.", "un modelo gratuito de los que ofrece opencode"],
         ["Agente", "El programa que habla con el modelo, le da herramientas y repite el ciclo.", "**opencode**"],
         ["Herramientas", "Lo que el agente puede hacer: leer y editar ficheros, ejecutar comandos, usar MCP.",
-         "las de opencode y las de ha-mcp"],
+         "las de opencode y las del servidor MCP"],
         ["Contexto", "Todo lo que el modelo tiene delante en ese momento: tu petición, los ficheros leídos, los "
                      "resultados. Es limitado: si se llena, la IA «olvida» lo primero.", "se vacía al empezar una sesión nueva"],
     ], anchos_cm=[2.9, 8.6, 5.5], negrita_col0=True)
@@ -229,13 +229,15 @@ def main():
     E.lista(doc, [
         "**Configuración → Apps → Instalar app**: se abre la **Tienda de aplicaciones**.",
         "Menú **⋮ → Repositorios → Añadir** y pega `https://github.com/magnusoverli/opencode`.",
-        "Busca **OpenCode** (no «OpenCode Beta»), pulsa **Instalar** y después **Iniciar**.",
-        "Ábrela desde la barra lateral y escribe `opencode` en el terminal.",
+        "Busca **OpenCode** (no «OpenCode Beta»), pulsa **Instalar**, activa **Mostrar en el panel lateral** y pulsa **Iniciar**.",
+        "Ábrela desde la barra lateral (la primera vez tarda un poco) y escribe `opencode` en el terminal.",
     ], numerada=True)
     E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_opencode_tienda.png"), 9.5,
              "La buena es «OpenCode», en la Tienda de aplicaciones.")
     E.cajon(doc, "¡OJO!", "Si buscas «opencode» en el **Marketplace** también sale algo, pero **no es esto**: ahí hay tarjetas "
                           "e integraciones. El opencode con terminal es una **app** y está en la **Tienda de aplicaciones**.")
+    E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_opencode_info.png"), 10.5,
+             "La app ya instalada y todavía detenida. Si no arranca, mira la pestaña Registro (apartado 1.9).")
     E.hueco_captura(doc, "La app de opencode abierta desde la barra lateral de Home Assistant, con el terminal y el cursor "
                          "listo para escribir", alto_cm=4.2)
     E.cajon(doc, "¡OJO!", "En HA, **guardar un fichero no es aplicarlo**. Después de cambiar YAML hay que **comprobar la "
@@ -349,6 +351,48 @@ def main():
     ], anchos_cm=[4.6, 12.4], tam=9)
     E.cajon(doc, "PISTA", "Peticiones **pequeñas**, una detrás de otra. Si la conversación se alarga y la IA empieza a "
                           "repetirse o a olvidar cosas, abre una **sesión nueva** (`/new`) y cuéntale solo lo necesario.")
+
+    E.h2(doc, "1.9 Si algo falla: los registros")
+    E.parrafo(doc, "Cuando una app o una integración no va, **no adivines: lee su registro** (*log*). Es el diario donde "
+                   "cada programa apunta lo que hace y lo que le sale mal. Hay uno en cada sitio:")
+    E.tabla(doc, ["Qué falla", "Dónde está su registro"], [
+        ["Una **app** (OpenCode, Mosquitto…)", "**Configuración → Apps →** la app **→** pestaña **Registro**"],
+        ["Una **integración** (MQTT, Siemens S7 PLC…) o HA en general",
+         "**Configuración → Sistema → Registros**. Escribe el nombre de la integración en **Buscar registros**"],
+        ["Una **automatización**", "Ábrela y mira sus **trazas**: enseñan paso a paso hasta dónde llegó"],
+    ], anchos_cm=[6.0, 11.0], tam=9.5)
+    E.parrafo(doc, "Cada línea lleva la hora, el **nivel** y el mensaje. El nivel te dice si hay que preocuparse:", juntos=True)
+    E.tabla(doc, ["Nivel", "Qué significa", "Qué haces"], [
+        ["`INFO`", "Todo normal: cuenta lo que va haciendo", "Nada"],
+        ["`WARNING`", "Aviso: algo no está como esperaba, pero sigue funcionando", "Léelo. Muchas veces no te afecta"],
+        ["`ERROR`", "Algo ha fallado", "**Empieza por aquí**, por el **primero** que salga"],
+    ], anchos_cm=[2.8, 8.2, 6.0], tam=9.5)
+    E.bloque_codigo(doc, "[12:27:22] INFO: CPU supports AVX2 - OpenCode regular binary will be selected\n"
+                         "[12:27:22] WARNING: No access token configured — ESPHome tools will not work\n"
+                         "[12:27:26] INFO: OpenCode initialization complete",
+                    titulo="Registro de la app OpenCode al arrancar")
+    E.parrafo(doc, "¿Está rota? **No.** El aviso solo habla de ESPHome, que no usamos, y la última línea dice que ha "
+                   "terminado de arrancar. Compáralo con este, de la integración MQTT:")
+    E.bloque_codigo(doc, "ERROR (MainThread) [homeassistant.components.mqtt.client]\n"
+                         "Failed to connect to MQTT server due to exception: [Errno 111] Connection refused",
+                    titulo="Ejemplo de error de una integración")
+    E.parrafo(doc, "Entre corchetes pone **quién** se queja (`mqtt`) y después **qué** le pasa: no puede conectar con el "
+                   "servidor MQTT. Lo primero que hay que mirar es si la app **Mosquitto broker** está en marcha.")
+    E.parrafo(doc, "**El método, siempre igual:**", despues=0, juntos=True)
+    E.lista(doc, [
+        "**Repite el fallo** y mira la hora. Busca en el registro las líneas de ese momento.",
+        "Busca el **primer `ERROR`**. Los de después suelen ser consecuencia de ese.",
+        "Lee **quién** se queja y **qué** dice. Si está en inglés, pide a la IA que te lo explique.",
+        "Cambia **una sola cosa**, reinicia esa app o recarga esa integración y **vuelve a mirar** el registro.",
+    ], numerada=True)
+    E.cajon(doc, "PISTA", "Si el registro de una integración dice poco: **Configuración → Dispositivos y servicios →** la "
+                          "integración **→ ⋮ → Habilitar el registro de depuración**. Repite el fallo y **deshabilítalo** "
+                          "al acabar, porque escribe muchísimo.")
+    E.cajon(doc, "EJEMPLO", "Con la IA, en modo **Plan**: «La integración MQTT no conecta. **No cambies nada.** Lee los "
+                            "registros de Home Assistant y de Mosquitto, dime cuál es el primer error, qué significa y qué "
+                            "comprobarías primero».")
+    E.cajon(doc, "¡OJO!", "Un registro puede llevar **contraseñas, claves o direcciones**. Antes de pegarlo en un chat o "
+                          "subirlo a GitHub, léelo y borra lo que no deba verse. Copia solo las líneas del fallo.")
 
     # ================================================================== 2 GIT
     E.h1(doc, "2. git", salto_pagina=True)
@@ -711,6 +755,8 @@ def main():
         "¿Para qué sirve el agente Plan? ¿Por qué se usa antes que Build?",
         "¿Qué hace `/undo`? ¿Y `/new`? ¿Cuándo usas cada una?",
         "Escribe una buena petición para que la IA te diga por qué no se enciende la tira RGB.",
+        "Una integración no conecta. ¿Dónde está su registro y qué línea buscas primero?",
+        "¿Qué diferencia hay entre un `WARNING` y un `ERROR`?",
         "¿Qué es un commit y qué cinco cosas guarda?",
         "¿Cuáles son las dos órdenes de git que usamos, en qué orden van y quién las ejecuta normalmente?",
         "Mejora este mensaje de commit: «cambios varios».",
