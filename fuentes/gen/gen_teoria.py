@@ -106,8 +106,8 @@ E.tabla(doc, ["Entidad", "Estado (ejemplo)", "Atributos (ejemplos)"], [
     ["sensor.e_frigo_power", "un número, por ejemplo 85", "unidad (W)"],
 ], anchos_cm=[4.2, 5.6, 7.2], mono_cols=(0,), tam=9)
 E.parrafo(doc, "Los estados se guardan en inglés (`on`, `open`, `heat`…), aunque la interfaz te los enseñe en español.")
-E.hueco_captura(doc, "Ventana de la entidad light.tira_rgb (al pulsarla en un dashboard o en la lista de entidades), "
-                "encendida, con su estado y los atributos desplegados (brillo y color)", alto_cm=3.5)
+E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_tira_rgb.png"), 9.5,
+         "Ventana de tira_rgb encendida: brillo al 71 %, colores y, a la derecha, la lista que sale al pulsar «Efecto».")
 
 E.h3(doc, "4.3 Áreas y ayudantes")
 E.lista(doc, [
@@ -131,7 +131,7 @@ E.cajon(doc, "EJEMPLO", ["Dicho con palabras: «**Cuando** la potencia del frigo
                          "pase de 300 W, **si** la persiana de la cocina (`cover.p_cocina`) está abierta, "
                          "**enciende** la tira RGB (`light.tira_rgb`) en rojo». Si la persiana está cerrada, la "
                          "condición no se cumple y no pasa nada."])
-E.parrafo(doc, "En el editor (*Ajustes → Automatizaciones y escenas*), al pulsar **Añadir disparador** puedes buscarlo "
+E.parrafo(doc, "En el editor (*Configuración → Automatizaciones y escenas*), al pulsar **Añadir disparador** puedes buscarlo "
           "de dos formas: **Por objetivo**, eligiendo primero *dónde* o *qué* (un área como «Cocina», la hora, el sol, "
           "una entidad o un dispositivo), o **Por tipo**, eligiendo primero la clase de cosa (luz, persiana, potencia, hora…). "
           "Las condiciones y las acciones se añaden igual.")
@@ -162,7 +162,7 @@ E.h3(doc, "4.7 Dashboards y tarjetas")
 E.parrafo(doc, "Un **dashboard** (panel) es una pantalla para ver y manejar la casa. Está hecho de **tarjetas**: "
           "cada recuadro es una (una persiana, un termostato, una gráfica de consumo, el tiempo…). Puedes tener "
           "varios dashboards: uno general, uno de luces, uno de energía… Un dashboard puede tener varias **vistas** "
-          "(como pestañas), y cada vista tiene sus tarjetas. Los dashboards se crean desde **Ajustes** (en el "
+          "(como pestañas), y cada vista tiene sus tarjetas. Los dashboards se crean desde **Configuración** (en el "
           "menú puede salir como *Paneles de control*: es lo mismo que *dashboards*). Mira cómo están "
           "organizados los del escaparate.")
 
@@ -243,10 +243,10 @@ E.tabla(doc, ["Te suscribes a…", "Recibes…", "No recibes…"], [
     ["zigbee2mqtt/#", "todo lo de Zigbee2MQTT", "nada de `virtual/…`"],
     ["zigbee2mqtt/+/set", "las órdenes a cualquier dispositivo real", "`zigbee2mqtt/<dispositivo>/set/<algo>` (un nivel de más)"],
 ], anchos_cm=[4.4, 6.2, 6.4], mono_cols=(0,), tam=9)
-E.cajon(doc, "PISTA", ["Para ver todo lo que pasa en tu kit, en **Ajustes → Dispositivos y servicios → MQTT → "
-                       "Configurar**, en *Escuchar un tema*, escribe `virtual/#`."])
-E.hueco_captura(doc, "Ajustes → Dispositivos y servicios → MQTT → Configurar → Escuchar un tema, suscrito a "
-                "virtual/#, con varios mensajes recibidos después de mover la persiana p_cocina", alto_cm=3)
+E.cajon(doc, "PISTA", ["Para ver todo lo que pasa en tu kit, en **Configuración → Dispositivos y servicios → MQTT → "
+                       "Configuración de MQTT**, en *Escuchar un topic*, escribe `virtual/#`."])
+E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_escuchar_topic.png"), 10,
+         "Escuchando virtual/# al bajar p_cocina. El más nuevo sale arriba: primero la orden (41, CLOSE) y después el estado (42).")
 
 E.h2(doc, "7. El mensaje: la carga útil")
 _p = E.parrafo(doc, "Lo que va dentro del mensaje se llama **carga útil** (*payload*). Puede ser una palabra o un "
@@ -292,7 +292,7 @@ E.parrafo(doc, "`<componente>` es el tipo de entidad (`cover`, `light`, `switch`
           "entidades sin configurar nada a mano**.")
 E.imagen(doc, FIG + "teoria_discovery.png", 16.6, "MQTT discovery: el aparato se presenta («soy una persiana, mis órdenes van a tal tema y mi estado sale en tal otro») y HA lo da de alta.")
 E.cajon(doc, "EJEMPLO", ["Así llega tu kit: el simulador publica la descripción de los 13 dispositivos y el Virtual Bridge, y aparecen "
-                         "en **Ajustes → Dispositivos y servicios → MQTT**. Para añadir uno nuevo, primero abres el "
+                         "en **Configuración → Dispositivos y servicios → MQTT**. Para añadir uno nuevo, primero abres el "
                          "emparejamiento y después lo pides (aparece a los 3 s):",
                          "`virtual/bridge/request/permit_join`  `{\"time\": 254}`",
                          "`virtual/bridge/request/device/add`",

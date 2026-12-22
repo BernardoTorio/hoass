@@ -74,7 +74,7 @@ E.cajon(doc, "¡OJO!", [
 # 4 ---------------------------------------------------------------------------
 E.h1(doc, "4. Tus dispositivos virtuales")
 E.parrafo(doc, "El **simulador** imita aparatos Zigbee y tu HA los descubre solo. Cada grupo tiene un **kit de 13** "
-               "(más el «Virtual Bridge», que gestiona el kit). Están en **Ajustes → Dispositivos y servicios → MQTT**.",
+               "(más el «Virtual Bridge», que gestiona el kit). Están en **Configuración → Dispositivos y servicios → MQTT**.",
           despues=3)
 E.tabla(doc, ["Nombre", "Qué es"], [
     ["`p_cocina`, `p_hab1`, `p_pc`", "3 persianas: suben, bajan, paran y van a una posición"],

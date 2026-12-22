@@ -512,7 +512,7 @@ def documento(figs):
     E.h2(doc, "Cómo funciona")
     E.parrafo(doc, "En el contenedor funciona un programa, el **simulador** (`virtual-sim`), que imita "
               "dispositivos Zigbee igual que lo haría Zigbee2MQTT. Los publica en **el Mosquitto de tu VM** "
-              "y tu HA los descubre solo por **MQTT discovery**: aparecen en **Ajustes → Dispositivos y "
+              "y tu HA los descubre solo por **MQTT discovery**: aparecen en **Configuración → Dispositivos y "
               "servicios → MQTT**, sin configurar nada.")
     E.imagen(doc, figs["virtual"], 17, pie="Ida y vuelta de los mensajes entre el simulador y tu HA.")
 
@@ -551,10 +551,12 @@ def documento(figs):
 
     E.h2(doc, "Altas, bajas y cambios de nombre")
     E.parrafo(doc, "Al kit se le pueden **añadir**, **quitar** y **cambiar de nombre** dispositivos "
-              "publicando mensajes MQTT. Se hace en **Ajustes → Dispositivos y servicios → MQTT → "
-              "Configurar** → *Publicar un paquete*: arriba el **tema** (*topic*) y debajo la **carga** "
-              "(el mensaje). Las respuestas se ven con *Escuchar un tema*. Estas son las órdenes, "
+              "publicando mensajes MQTT. Se hace en **Configuración → Dispositivos y servicios → MQTT → "
+              "Configuración de MQTT** (el botón azul) → *Publicar un paquete*: arriba el **tema** (*topic*) y debajo la **carga** "
+              "(*payload*, el mensaje). Las respuestas se ven con *Escuchar un topic*. Estas son las órdenes, "
               "tal cual (a la izquierda el tema, en el centro el mensaje):")
+    E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_mqtt_boton.png"), 12,
+             "La integración MQTT: el botón «Configuración de MQTT» abre la pantalla para publicar y escuchar.")
     _ts = E.tabla(doc, ["Tema", "Mensaje", "Qué hace"], [
         ["virtual/bridge/request/permit_join", '{"time": 254}',
          "Abre el emparejamiento durante un tiempo (en segundos), como en una red Zigbee de verdad. "
@@ -580,7 +582,7 @@ def documento(figs):
               "HA. El Virtual Bridge tiene además la entidad `switch.virtual_bridge_permit_join`.", alineacion="izquierda")
     E.parrafo(doc, "Las respuestas del simulador llegan a `virtual/bridge/response/…` y sus avisos, a "
               "`virtual/bridge/logging`. Escucha `virtual/bridge/#` para verlo todo.", alineacion="izquierda")
-    E.hueco_captura(doc, "Pantalla Publicar un paquete (MQTT → Configurar) con el tema "
+    E.hueco_captura(doc, "Pantalla Publicar un paquete (MQTT → Configuración de MQTT) con el tema "
                          "virtual/bridge/request/permit_join y la carga {\"time\": 254} escritos",
                     alto_cm=5.5)
     E.cajon(doc, "¡OJO!", [

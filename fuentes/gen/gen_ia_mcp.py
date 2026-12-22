@@ -130,7 +130,7 @@ def main():
 
     E.h2(doc, "2.2 El servidor MCP de Home Assistant: el oficial")
     E.parrafo(doc, "Home Assistant trae su propio servidor MCP: la integración **Model Context Protocol**. Existe desde la "
-                   "versión 2025.2 y se activa en **Ajustes → Sistema → IA**. Para entrar se usa tu usuario de HA "
+                   "versión 2025.2 y se activa en **Configuración → Sistema → IA**. Para entrar se usa tu usuario de HA "
                    "(por defecto, solo administradores).")
     _p = E.parrafo(doc, "Sus herramientas van en grupos:")
     if _p is not None: _p.paragraph_format.keep_with_next = True
@@ -152,7 +152,7 @@ def main():
     E.h1(doc, "3. Comparación")
     E.tabla(doc, ["", "ha-mcp (comunidad)", "MCP de Home Assistant (oficial)"], [
         ["Quién lo hace", "Voluntarios de la comunidad", "El propio proyecto Home Assistant"],
-        ["Cómo llega", "Se instala aparte, dentro de HA", "Viene con HA: se activa en Ajustes → Sistema → IA"],
+        ["Cómo llega", "Se instala aparte, dentro de HA", "Viene con HA: se activa en Configuración → Sistema → IA"],
         ["Herramientas", "Más de 80", "Pocas, en grupos"],
         ["Leer entidades, registros e historial y mandar órdenes", "Sí", "Sí"],
         ["Crear y editar automatizaciones", "Sí", "No"],

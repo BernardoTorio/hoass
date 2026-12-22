@@ -4,6 +4,7 @@
 Uso:  python3 gen_p1.py
 Datos: /home/claude/material-ha/_trabajo/ficha-comun.md (fuente única).
 """
+import os
 import sys
 sys.path.insert(0, "/home/claude/herr")
 import estilo_ha as E
@@ -63,7 +64,7 @@ E.lista(doc, [
 # ------------------------------------------------------------------ 2
 E.h1(doc, "2. Qué necesitas y normas")
 E.lista(doc, [
-    "Un ordenador del aula con navegador.",
+    "Un ordenador del aula con navegador y tu **cuenta de GitHub**.",
     "La dirección de tu grupo (`http://10.202.51.8N`, donde N es tu número de grupo: el grupo 3 "
     "entra en `http://10.202.51.83`) y tu usuario (`userN`). Lo tienes en la hoja **«Tu Home Assistant»**.",
 ])
@@ -95,13 +96,26 @@ E.tabla(doc, ["", "Instala", "Para", "Nombre"], [
 E.nota(doc, "Escribid vuestro nombre en la última columna. Todos usáis la misma luz, `light.tira_rgb`, y la misma "
             "persiana, `cover.p_cocina`.")
 
-E.h2(doc, "Paso 2 · Instala tu tarjeta")
+E.h2(doc, "Paso 2 · Instala tu tarjeta con tu cuenta de GitHub")
+E.parrafo(doc, "Las tarjetas están en **GitHub**. Necesitas una cuenta: si no la tienes, créala ahora con tu **correo "
+               "personal**, como explica el apartado 2 de la **Práctica 2**. Te servirá para las dos prácticas.")
+E.tabla(doc, ["Instala", "Enlace del repositorio"], [
+    ["Slider Button Card", "https://github.com/custom-cards/slider-button-card"],
+    ["Enhanced Shutter Card", "https://github.com/marcelhoogantink/enhanced-shutter-card"],
+    ["Clock Weather Card", "https://github.com/pkissling/clock-weather-card"],
+    ["Siemens S7 PLC", "https://github.com/xtimmy86x/ha-s7plc"],
+], anchos_cm=[5.0, 12.0], mono_cols=(1,), tam=9)
 E.lista(doc, [
-    "Entra en tu HA y ve a **Ajustes → Marketplace**. La primera vez sale un aviso: léelo y acéptalo.",
-    "Busca **tu** tarjeta (la de la tabla), abre su página y fíjate en quién la hace y cuántos la usan.",
-    "Pulsa **Instalar**. Cuando acabe, recarga el navegador y **avisa a tus compañeros** para que recarguen también.",
+    "Ve a **Configuración → Marketplace**. La primera vez sale un aviso: léelo y acéptalo.",
+    "Pulsa **Añadir desde enlace** y pega el enlace de **tu** tarjeta.",
+    "Si te pide **Conectar con GitHub**, abre el enlace que te da, entra con tu cuenta, escribe el **código** y autoriza. "
+    "Vuelve a HA: sigue solo.",
+    "Abre la página de la tarjeta, fíjate en quién la hace y cuántos la usan, y pulsa **Instalar**.",
+    "Recarga el navegador y **avisa a tus compañeros** para que recarguen también.",
 ], numerada=True)
-E.hueco_captura(doc, "Ajustes → Marketplace, con la página de una tarjeta y el botón Instalar", alto_cm=2.4)
+E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_github_codigo.png"), 6.5, "Conectar con GitHub. El código es distinto cada vez.")
+E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_marketplace.png"), 11.5,
+         "Página de una tarjeta en el Marketplace: quién la hace, cuántos la usan y el botón Instalar.")
 E.cajon(doc, "¿POR QUÉ?", "¿Por qué no instalamos todo lo que nos guste? Cada añadido lo hace una persona de la "
                           "comunidad, no Home Assistant: puede fallar al actualizar o dejar de mantenerse. En una "
                           "casa de verdad se instala **lo justo** y de autores con muchos usuarios.")
@@ -110,14 +124,14 @@ E.h2(doc, "Paso 3 · ¿Tienes ya una entidad del tiempo?")
 E.parrafo(doc, "Para enseñar el tiempo, HA necesita una **entidad del tiempo** (`weather.…`). Ese dato lo da la "
                "integración **Met.no** (el instituto meteorológico de Noruega, gratis y sin registrarse).")
 E.lista(doc, [
-    "Mira en **Ajustes → Dispositivos y servicios** si ya está Met.no (es **común al grupo**).",
+    "Mira en **Configuración → Dispositivos y servicios** si ya está Met.no (es **común al grupo**).",
     "**Si ya está:** busca qué entidad `weather.…` ha creado y apunta su `entity_id` (pregunta 1).",
     "**Si no está:** que la añada **solo uno** del grupo (si no, sale repetida), desde esa misma pantalla, "
     "con el botón para añadir una integración. Deja la ubicación que te propone.",
 ], numerada=True)
 
 E.h2(doc, "Paso 4 · Crea tu dashboard")
-E.parrafo(doc, "Los dashboards se crean desde **Ajustes** (en el menú puede salir como *Paneles de control*). "
+E.parrafo(doc, "Los dashboards se crean desde **Configuración** (en el menú puede salir como *Paneles de control*). "
                "Crea uno **vacío, desde cero** y ponle de nombre **«Casa N · tus iniciales»**, con tu número "
                "de grupo (por ejemplo, «Casa 3 · ALM»). Haz que salga en la barra lateral.")
 
@@ -148,9 +162,9 @@ E.tabla(doc, ["Dato (te lo da el profesor)", "Valor"], [
 ], anchos_cm=[7.5, 9.5], tam=9.5)
 E.lista(doc, [
     "**Solo uno: instala** *Siemens S7 PLC* desde el Marketplace. Es una integración, no una tarjeta: hay que "
-    "**reiniciar Home Assistant** (*Ajustes → Sistema*, arriba a la derecha). **Avisa antes** a tus compañeros "
+    "**reiniciar Home Assistant** (*Configuración → Sistema*, arriba a la derecha). **Avisa antes** a tus compañeros "
     "para que guarden su dashboard.",
-    "**Cada uno, su LOGO:** *Ajustes → Dispositivos y servicios → Añadir integración → S7 PLC*. Tipo de conexión "
+    "**Cada uno, su LOGO:** *Configuración → Dispositivos y servicios → Añadir integración → S7 PLC*. Tipo de conexión "
     "**Rack/Slot**, la IP de **tu** LOGO, puerto `102`, **rack `0`** y **slot `2`**. Nombre: «LOGO» y tus iniciales.",
     "**Crea la entidad:** abre **S7 PLC** en la barra lateral, elige **tu** LOGO arriba y añade un **interruptor** "
     "(*switch*) con la dirección `DB1,X…` de la tabla, por ejemplo «LOGO ALM salida Q1».",

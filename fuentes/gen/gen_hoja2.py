@@ -44,9 +44,9 @@ def mono85(t):
 # 1 ---------------------------------------------------------------------------
 E.h1(doc, "1. Dónde se publica")
 E.tabla(doc, ["1 · Abre", "2 · Publica", "3 · Comprueba"], [[
-    "**Ajustes → Dispositivos y servicios → MQTT → Configurar**",
+    "**Configuración → Dispositivos y servicios → MQTT → Configuración de MQTT**",
     "En *Publicar un paquete*, escribe el **tema** (*topic*) y el **mensaje** (copiados de las tablas) y publícalo.",
-    "En *Escuchar un tema*, escribe `virtual/#` y empieza a escuchar: verás las órdenes y las respuestas.",
+    "En *Escuchar un topic*, escribe `virtual/#` y empieza a escuchar: verás las órdenes y las respuestas.",
 ]], anchos_cm=[5.6, 6.2, 6.2], alterna=False)
 
 # 2 ---------------------------------------------------------------------------
@@ -84,7 +84,7 @@ E.lista(doc, [
 ])
 
 # 4 ---------------------------------------------------------------------------
-E.h1(doc, "4. Comodines para *Escuchar un tema*")
+E.h1(doc, "4. Comodines para *Escuchar un topic*")
 E.tabla(doc, ["Escribe", "Y escuchas"], [
     ["`virtual/#`", "todo lo de los dispositivos virtuales: `#` vale por **todos los niveles que sigan** (va al final)"],
     ["`virtual/bridge/#`", "lo del kit: peticiones, respuestas y avisos"],
