@@ -17,7 +17,7 @@ LARGAS = {
  4:(0,"Las automatizaciones, que solo existen en Home Assistant OS"),
  5:(0,"Es la instalación recomendada hoy por la documentación oficial"),
  8:(0,"El sistema operativo que arranca la máquina virtual y hace funcionar todo lo demás, y que no se toca"),
- 10:(1,"Una regla que HA ejecuta solo cuando pasa algo, con su desencadenante, su condición y su acción"),
+ 10:(1,"Una regla que HA ejecuta solo cuando pasa algo, con su disparador, su condición y su acción"),
  15:(2,"No tiene estado: una luz solo tiene atributos, y el brillo es el principal"),
  20:(0,"Estado, atributo y entidad, que es lo que sale en la ficha de cada dispositivo"),
  22:(0,"Que la persiana de la cocina esté abierta en ese momento"),
@@ -131,7 +131,7 @@ n = s.count("index.html#tests"); assert n >= 3, n
 s = s.replace("index.html#tests", "index.html#ha")
 sub1(r'<h1>Test Bloque 2 · <span>Domótica</span></h1>', '<h1>Test de Home Assistant · <span>Domótica</span></h1>')
 sub1(r'<p class="sub">\$\{N\} preguntas del Tema 2.*?</p>',
-     '<p class="sub">${N} preguntas de Home Assistant y MQTT: la teoría, nuestro servidor de prácticas con sus dispositivos virtuales y la Práctica 1 (el dashboard del tiempo). Versión provisional.</p>', re.S)
+     '<p class="sub">${N} preguntas de Home Assistant y MQTT: la teoría, nuestro servidor de prácticas con sus dispositivos virtuales y la Práctica 1 (tu dashboard). Versión provisional.</p>', re.S)
 sub1(r"\$\{q\.tema === 'T2' \? 'Tema 2' : TEMAS\[q\.tema\]\}", '${TEMAS[q.tema]}')
 sub1(r'\(por ejemplo, temporizadores o la persiana\)', '(por ejemplo, los temas de MQTT o las automatizaciones)')
 sub1(r'<legend>Tema y prácticas</legend>', '<legend>De dónde sale</legend>')
