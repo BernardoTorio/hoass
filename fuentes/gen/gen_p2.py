@@ -164,11 +164,20 @@ E.parrafo(doc, "Cada commit lleva un nombre y un correo. Usa tu usuario y el **c
                "en *Settings → Emails* (acaba en `@users.noreply.github.com`):")
 E.bloque_codigo(doc, 'git config --global user.name "tu-usuario"\n'
                      'git config --global user.email "12345678+tu-usuario@users.noreply.github.com"')
-E.h2(doc, "3.3. Baja el repositorio y ábrelo con opencode")
+E.h2(doc, "3.3. Abre opencode escribiendo solo «opencode»")
+E.parrafo(doc, "La aplicación de escritorio se abre desde el menú Inicio. Para abrirlo también desde **PowerShell**, "
+               "instala una sola vez la versión de terminal:")
+E.bloque_codigo(doc, "winget install --id Anomaly.OpenCode", titulo="PowerShell (una sola vez)")
+E.parrafo(doc, "**Cierra PowerShell y ábrelo otra vez**: si no, no encuentra el programa nuevo. Desde entonces, entra en "
+               "tu carpeta y escribe solo `opencode`:")
+E.bloque_codigo(doc, "cd $HOME\\Documents\\hoass\nopencode", titulo="PowerShell (cada día, con el repositorio ya bajado)")
+E.cajon(doc, "PISTA", "Si sale «opencode no se reconoce…», escribe `winget list opencode`. Si **aparece**, está instalado: "
+                      "cierra todas las ventanas de PowerShell y abre una nueva. Si **no aparece**, repite la instalación.")
+E.h2(doc, "3.4. Baja el repositorio y ábrelo con opencode")
 E.bloque_codigo(doc, "cd $HOME\\Documents\n"
                      f"gh repo clone {REPO}")
 E.lista(doc, [
-    "Abre **opencode** y elige la carpeta `Documents\\hoass` como proyecto.",
+    "Abre opencode en la carpeta `Documents\\hoass`: con `cd hoass` y `opencode`, o eligiéndola en la aplicación.",
     "Elige un **modelo gratuito** (como en el Tema 2).",
     "Primera orden: *«Lee AGENTS.md y dime en tres frases qué normas tengo que cumplir»*. "
     "Ese fichero tiene las normas del repositorio, y opencode lo lee en cada sesión.",

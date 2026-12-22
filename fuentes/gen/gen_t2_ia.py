@@ -268,7 +268,7 @@ def main():
                            "Antes de escribir, mira **dónde estás**."])
     E.tabla(doc, ["Dónde abres opencode", "Qué ves"], [
         ["En **Home Assistant**", "La app abre **directamente opencode** en el navegador. No tienes que escribir ninguna orden para arrancarlo"],
-        ["En tu **PC**, en un terminal", "Abres el terminal de Windows y escribes `opencode`"],
+        ["En tu **PC**, en un terminal", "Abres **PowerShell** y escribes `opencode` (se instala una vez con `winget install --id Anomaly.OpenCode`)"],
         ["En tu **PC**, como aplicación", "Una ventana normal, sin terminal a la vista. Por dentro es el mismo opencode"],
     ], anchos_cm=[5.0, 12.0], tam=9.5)
     E.cajon(doc, "EN EL TALLER", "El terminal es el **cuadro de mando**: cada pulsador hace una cosa exacta. opencode es "
