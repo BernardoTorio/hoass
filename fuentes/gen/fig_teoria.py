@@ -73,7 +73,7 @@ def capas():
 # 2. Automatización ----------------------------------------------------------------------
 def automatizacion():
     fig, ax = lienzo(16, 5.0, 6.6)
-    datos = [("DESENCADENANTE", "¿Cuándo empieza?", "OCRE",
+    datos = [("DISPARADOR", "¿Cuándo empieza?", "OCRE",
               "La potencia del\nfrigorífico\nsube de 300 W\n(sensor.e_frigo_power)"),
              ("CONDICIÓN", "¿Se cumple? (opcional)", "AZUL",
               "Solo si la persiana\nde la cocina está\nabierta\n(cover.p_cocina)"),

@@ -539,15 +539,15 @@ def documento(figs):
               "`sensor.e_frigo_power` (su potencia), `sensor.e_frigo_summation_delivered` (su energía), "
               "`climate.ter_salon` y `binary_sensor.ter_salon_valve` (la válvula del salón).",
               alineacion="izquierda")
-    E.hueco_captura(doc, "Ajustes → Dispositivos y servicios → MQTT, lista de dispositivos de un grupo "
-                         "recién reseteado: los 13 del kit y el «Virtual Bridge»", alto_cm=5.5)
+    E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_dispositivos_kit.png"), 4.6,
+             "Los dispositivos de un grupo recién reseteado: los 13 del kit y el «Virtual Bridge».")
 
     E.h2(doc, "Cómo distinguirlos de los reales")
     E.parrafo(doc, "Abre la ficha del dispositivo: en los virtuales, el **fabricante** es **«Virtual "
               "(aula)»** y el **modelo** termina en **«(virtual)»**. Los reales llevarán el fabricante y el "
               "modelo de verdad.")
-    E.hueco_captura(doc, "Ficha de un dispositivo virtual (por ejemplo, p_cocina) donde se lean el "
-                         "fabricante «Virtual (aula)» y el modelo «… (virtual)»", alto_cm=4.5)
+    E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_p_cocina.png"), 11,
+             "Ficha de p_cocina: fabricante «Virtual (aula)» y modelo «Módulo de persiana TS130F (virtual)».")
 
     E.h2(doc, "Altas, bajas y cambios de nombre")
     E.parrafo(doc, "Al kit se le pueden **añadir**, **quitar** y **cambiar de nombre** dispositivos "

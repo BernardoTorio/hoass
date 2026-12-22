@@ -1,5 +1,6 @@
 """Genera «Teoría: Home Assistant y MQTT» (2MT, alumnado): Word + PDF.
 Uso: python3 gen_teoria.py   (antes, si cambian las figuras: python3 fig_teoria.py)"""
+import os
 import sys
 sys.path.insert(0, "/home/claude/herr")
 import estilo_ha as E
@@ -92,8 +93,8 @@ E.tabla(doc, ["entity_id", "Tipo", "Qué es"], [
     ["binary_sensor.ter_salon_valve", "binary_sensor (sí/no)", "válvula del termostato del salón"],
     ["switch.virtual_bridge_permit_join", "switch", "permitir emparejar (Virtual Bridge)"],
 ], anchos_cm=[6.6, 4.4, 6.0], mono_cols=(0,), tam=9)
-E.hueco_captura(doc, "Ajustes → Dispositivos y servicios → MQTT → dispositivo p_cocina: página del dispositivo "
-                "con el fabricante «Virtual (aula)», el modelo «… (virtual)» y la lista de sus entidades", alto_cm=3.5)
+E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_p_cocina.png"), 11,
+         "Página del dispositivo p_cocina: a la izquierda, modelo y fabricante; a la derecha, sus entidades.")
 
 E.h3(doc, "4.2 Estados y atributos")
 E.parrafo(doc, "El **estado** es el valor principal de una entidad en este momento. Los **atributos** son datos "
@@ -121,7 +122,7 @@ E.h3(doc, "4.4 Automatizaciones")
 E.parrafo(doc, "Una **automatización** es una regla que HA ejecuta solo. Tiene tres partes; la condición es opcional:")
 E.imagen(doc, FIG + "teoria_automatizacion.png", 16.6, "Las tres partes de una automatización, con un ejemplo de tu kit.")
 E.lista(doc, [
-    "**Desencadenante**: lo que la pone en marcha. Una hora, un cambio de estado, un número que pasa de un "
+    "**Disparador** (en HA, el bloque «Cuando»): lo que la pone en marcha. Una hora, un cambio de estado, un número que pasa de un "
     "valor, un mensaje MQTT…",
     "**Condición** (opcional): lo que tiene que cumplirse para seguir. Si no se cumple, no hace nada.",
     "**Acción**: lo que hace. Encender, apagar, mover una persiana, mandar un aviso…",
@@ -130,12 +131,16 @@ E.cajon(doc, "EJEMPLO", ["Dicho con palabras: «**Cuando** la potencia del frigo
                          "pase de 300 W, **si** la persiana de la cocina (`cover.p_cocina`) está abierta, "
                          "**enciende** la tira RGB (`light.tira_rgb`) en rojo». Si la persiana está cerrada, la "
                          "condición no se cumple y no pasa nada."])
-E.hueco_captura(doc, "Editor de una automatización (Ajustes → Automatizaciones y escenas): bloques «Cuando», "
-                "«Y si» y «Entonces haz» con el ejemplo del frigorífico, la persiana y la tira RGB", alto_cm=3.5)
+E.parrafo(doc, "En el editor (*Ajustes → Automatizaciones y escenas*), al pulsar **Añadir disparador** puedes buscarlo "
+          "de dos formas: **Por objetivo**, eligiendo primero *dónde* o *qué* (un área como «Cocina», la hora, el sol, "
+          "una entidad o un dispositivo), o **Por tipo**, eligiendo primero la clase de cosa (luz, persiana, potencia, hora…). "
+          "Las condiciones y las acciones se añaden igual.")
+E.imagen(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cap", "cap_disparador.png"), 17,
+         "Añadir disparador: a la izquierda, Por objetivo; a la derecha, Por tipo. En los dos casos, la hora.")
 
 E.h3(doc, "4.5 Scripts y escenas")
 E.lista(doc, [
-    "Un **script** es una lista de acciones con nombre. **No tiene desencadenante**: se lanza a mano (con un "
+    "Un **script** es una lista de acciones con nombre. **No tiene disparador**: se lanza a mano (con un "
     "botón) o desde una automatización. Ejemplo: «Cerrar todo» baja las tres persianas, recoge el toldo y "
     "apaga las luces.",
     "Una **escena** es una «foto» de cómo deben quedar varias entidades, y se aplica de golpe. Ejemplo: "
