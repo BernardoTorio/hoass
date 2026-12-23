@@ -189,6 +189,31 @@ E.cajon(doc, "¡OJO!", ["Si el PC del aula es **compartido**, al acabar cada dí
 E.cajon(doc, "¿POR QUÉ?", "¿Por qué el inicio de sesión lo haces tú y no la IA? Porque el código y la contraseña "
                           "son **tuyos**. A la IA nunca le das contraseñas ni tokens: solo usa la sesión que ya está abierta.")
 
+E.h2(doc, "3.5. Descubre opencode preguntándole a opencode")
+E.parrafo(doc, "Nadie se sabe un programa entero: lo importante es **saber encontrar** lo que necesitas. Imagina que la IA "
+               "te da una respuesta muy larga y la quieres en un documento. Seleccionarla con el ratón es lento y se "
+               "pierde parte. **opencode ya sabe hacerlo solo con el teclado.** Descubre cómo, en la versión de terminal:")
+E.tabla(doc, ["Descubre cómo…", "Teclas u orden", "¿Probado?"], [
+    ["1. Ver la **lista de todo** lo que puede hacer opencode", "", ""],
+    ["2. **Copiar entera** la última respuesta, sin ratón", "", ""],
+    ["3. **Buscar** una palabra dentro de la conversación", "", ""],
+    ["4. Sacar la **conversación completa** a un editor de texto", "", ""],
+], anchos_cm=[8.6, 5.8, 2.6])
+E.cajon(doc, "PISTA", ["No busques la solución en un compañero: búscala en opencode.",
+                       "- Mira lo que pone **debajo del recuadro** donde escribes: ahí hay una tecla que lo abre casi todo.",
+                       "- Algunos atajos son **dos pulsaciones seguidas**: primero una combinación, la sueltas, y después una letra.",
+                       "- Pregúntale a él: *«Busca en tu documentación oficial qué atajos de teclado tienes para copiar "
+                       "mensajes. Dime de qué página lo sacas»*."])
+E.cajon(doc, "¡OJO!", "La IA puede **inventarse un atajo**. Solo vale si lo has probado tú y funciona: entonces marca la última columna.")
+E.parrafo(doc, "Contesta en una hoja aparte y entrégala al profesor con la tabla rellena:")
+E.lista(doc, [
+    "Pide una respuesta con un título, una lista y una tabla. Cópiala con tu atajo y pégala en el Bloc de notas. "
+    "¿Qué se ha conservado? ¿Qué son los símbolos `#`, `**` y `|` que aparecen?",
+    "¿Te dio la IA algún atajo que no funcionaba? ¿Cómo lo comprobaste?",
+    "**Para investigar:** ¿se puede copiar también una respuesta **anterior**, no solo la última? Explica cómo lo has probado.",
+    "**Reto:** los atajos se pueden cambiar. ¿En qué fichero? No lo cambies en un PC compartido: solo averígualo.",
+], numerada=True)
+
 # ------------------------------------------------------------------ 4
 E.h1(doc, "4. Trabajar en el repositorio compartido")
 E.parrafo(doc, "Las órdenes de git las ejecuta opencode. Tú tienes que saber **qué pedir y en qué orden**:")
